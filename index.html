@@ -6,28 +6,28 @@
 <title>대한민국 AI 관련 입법권한 및 부처별 법령 원문 가이드</title>
 <style>
   :root {
-    --bg: #f5f6fa;
+    --bg: #f4f6f9;
     --surface: #ffffff;
-    --surface-alt: #f8f9fc;
-    --text: #171923;
-    --text-muted: #475467;
-    --text-light: #667085;
-    --primary: #463578;
-    --primary-dark: #2c2052;
-    --primary-mid: #5e499c;
-    --primary-light: #f4f1fc;
-    --primary-border: #dfd6f6;
-    --accent: #2c7d67;
-    --accent-dark: #1e5e4d;
-    --accent-light: #eef8f4;
-    --accent-border: #bfe5d6;
-    --blue: #2554b0;
-    --blue-light: #eef4ff;
+    --surface-alt: #f8fafc;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --text-light: #6b7280;
+    --primary: #1e3a8a;
+    --primary-dark: #0f172a;
+    --primary-mid: #1d4ed8;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-light: #f0fdfa;
+    --accent-border: #99f6e4;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
     --warn: #b45309;
     --warn-light: #fffbeb;
-    --danger: #9f2323;
+    --danger: #991b1b;
     --danger-light: #fef2f2;
-    --border: #e4e7f0;
+    --border: #e5e7eb;
     --radius: 14px;
     --radius-sm: 9px;
     --shadow: 0 2px 10px rgba(23, 25, 35, 0.045), 0 1px 3px rgba(23, 25, 35, 0.03);
@@ -64,7 +64,7 @@
 
   /* Header */
   header {
-    background: linear-gradient(135deg, #271d48 0%, #463578 58%, #2a6e5b 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
     color: #fff;
     padding: 42px 0 56px;
   }
@@ -179,96 +179,13 @@
     line-height: 1.5;
   }
 
-  /* Domain Visual Strip */
-  .viz-strip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    margin-bottom: 28px;
-    box-shadow: var(--shadow);
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 32px;
-    align-items: center;
-  }
-  .viz-title {
-    font-size: var(--fs-ui);
-    font-weight: 800;
-    color: var(--primary);
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .viz-hint {
-    font-size: var(--fs-caption);
-    color: var(--text-light);
-    font-weight: 600;
-  }
-  .bar-group {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .bar-row {
-    display: grid;
-    grid-template-columns: 136px 1fr 48px;
-    align-items: center;
-    gap: 14px;
-    font-size: var(--fs-sub);
-    padding: 3px 6px;
-    border-radius: 6px;
-    transition: background 0.15s ease;
-  }
-  .bar-row:hover { background: var(--surface-alt); }
-  .bar-label { font-weight: 700; color: var(--text-muted); }
-  .bar-track {
-    height: 11px;
-    background: #edf0f7;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.3s ease;
-  }
-  .bar-num { text-align: right; font-weight: 800; color: var(--text); }
-  .quick-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  .qstat {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .qstat:hover {
-    border-color: var(--primary-mid);
-    background: var(--primary-light);
-  }
-  .qstat strong {
-    display: block;
-    font-size: 19px;
-    font-weight: 800;
-    color: var(--primary);
-    margin-bottom: 3px;
-  }
-  .qstat span { font-size: var(--fs-sub); color: var(--text-muted); }
 
   /* 2-Row Non-Scrolling Tabs */
   .tabs-wrap {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(245, 246, 250, 0.96);
+    background: rgba(244, 246, 249, 0.96);
     backdrop-filter: blur(8px);
     padding: 10px 0 12px;
     margin-bottom: 22px;
@@ -318,7 +235,7 @@
     color: #ffffff;
     background: var(--primary);
     border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(70, 53, 120, 0.22);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.22);
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
@@ -355,7 +272,7 @@
   }
   .search-input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(70,53,120,0.12);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
   }
   .filter-pills {
     display: flex;
@@ -434,7 +351,7 @@
   }
   .card:hover {
     border-color: var(--primary-border);
-    box-shadow: 0 6px 18px rgba(70, 53, 120, 0.07);
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
   }
   .card-header {
     display: flex;
@@ -599,7 +516,7 @@
     padding-bottom: 15px;
   }
   tr:last-child td { border-bottom: none; }
-  tr:hover td { background: #fbfafe; }
+  tr:hover td { background: #fafcff; }
 
   .section-card {
     background: var(--surface);
@@ -659,7 +576,7 @@
     padding: 18px 22px;
     border-radius: 8px;
     font-size: var(--fs-body);
-    color: #2d2250;
+    color: #1e3a8a;
     margin: 20px 0 24px;
     line-height: 1.72;
   }
@@ -929,7 +846,7 @@
   .dot-off { color: #d1d5db; }
 
   code {
-    background: rgba(70, 53, 120, 0.08);
+    background: rgba(30, 58, 138, 0.08);
     color: var(--primary-dark);
     padding: 2px 6px;
     border-radius: 4px;
@@ -965,7 +882,6 @@
 
   @media (max-width: 1024px) {
     .container { padding: 0 22px; }
-    .viz-strip { grid-template-columns: 1fr; gap: 22px; }
     .card-grid, .std-grid { grid-template-columns: 1fr; }
     .tabs-row-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tabs-row-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -984,10 +900,9 @@
     .section-card { padding: 22px 18px; }
     .card { padding: 20px 18px; }
     .org-box { grid-template-columns: 1fr; gap: 10px; }
-    .bar-row { grid-template-columns: 115px 1fr 42px; }
   }
   @media print {
-    header { background: #463578 !important; -webkit-print-color-adjust: exact; }
+    header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
     .toolbar, .header-actions, .tabs-wrap, .copy-btn, .toast { display: none !important; }
     .tab-panel { display: block !important; margin-bottom: 28px; }
   }
@@ -1018,7 +933,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
     }
     .pdf-header-band {
-      background: #3d2e6b !important;
+      background: #1e3a8a !important;
       color: #ffffff !important;
       padding: 16px 20px;
       border-radius: 8px;
@@ -1049,17 +964,17 @@
       font-size: 9pt;
     }
     .pdf-meta-grid th {
-      background: #f3f0fb !important;
-      color: #3d2e6b !important;
+      background: #eff6ff !important;
+      color: #1e3a8a !important;
       font-weight: 700;
-      border: 1px solid #d5cce9;
+      border: 1px solid #bfdbfe;
       padding: 6px 9px;
       width: 15%;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
     .pdf-meta-grid td {
-      border: 1px solid #d5cce9;
+      border: 1px solid #bfdbfe;
       padding: 6px 9px;
       width: 35%;
     }
@@ -1070,23 +985,23 @@
       margin-bottom: 14px;
     }
     .pdf-sum-card {
-      border: 1px solid #d5cce9;
+      border: 1px solid #bfdbfe;
       border-radius: 6px;
       padding: 7px 6px;
       text-align: center;
-      background: #f9f8fd !important;
+      background: #f8fafc !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
     .pdf-sum-card .s-name {
       font-size: 8.5pt;
       font-weight: 700;
-      color: #3d2e6b;
+      color: #1e3a8a;
     }
     .pdf-sum-card .s-val {
       font-size: 10.5pt;
       font-weight: 800;
-      color: #1f6351;
+      color: #0f766e;
       margin-top: 2px;
     }
     .pdf-table {
@@ -1097,8 +1012,8 @@
     .pdf-table thead { display: table-header-group; }
     .pdf-table tr { break-inside: avoid; page-break-inside: avoid; }
     .pdf-table th {
-      background: #eef4f1 !important;
-      color: #173e33 !important;
+      background: #f0fdfa !important;
+      color: #115e59 !important;
       border: 1px solid #cbd5d1;
       padding: 6px 6px;
       font-weight: 800;
@@ -1116,8 +1031,8 @@
     .pdf-table td.c-center { text-align: center; }
     .pdf-major-badge {
       display: inline-block;
-      background: #f3f0fb !important;
-      color: #3d2e6b !important;
+      background: #eff6ff !important;
+      color: #1e3a8a !important;
       border-radius: 4px;
       padding: 2px 5px;
       font-weight: 700;
@@ -1127,7 +1042,7 @@
     }
     .pdf-sign-box {
       margin-top: 14px;
-      border: 1px solid #d5cce9;
+      border: 1px solid #bfdbfe;
       border-radius: 6px;
       padding: 10px 14px;
       font-size: 8.8pt;
@@ -1146,7 +1061,7 @@
   <div class="container">
     <div class="header-top">
       <div class="header-copy">
-        <span class="badge-date">v8 최신판 (2026.12. 기준) · 전 법령 현행 자동연동 + 부처 윤리기준·ISO 2025·글로벌 2026 원문 링크 완비</span>
+        <span class="badge-date">분석 기준: 2026년 12월 · AI 기본법 · 인공지능데이터행정법 · 부처 윤리기준 · 최신 국제표준 반영</span>
         <h1>대한민국 AI 관련 입법권한 및 부처별 법령 원문 가이드</h1>
       </div>
       <div class="header-actions">
@@ -1181,34 +1096,6 @@
     </div>
   </div>
 
-  <!-- Visual Domain Breakdown -->
-  <div class="viz-strip">
-    <div>
-      <div class="viz-title">
-        <span>범정부 4대 입법 프레임워크별 소관 분포 (복수 영역 포함 · 27개 항목)</span>
-        <span class="viz-hint">막대 클릭 시 해당 영역으로 즉시 필터</span>
-      </div>
-      <div id="domainChartBars" class="bar-group"></div>
-    </div>
-    <div class="quick-stats-grid">
-      <div class="qstat" onclick="jumpFilter('SPLIT')">
-        <strong id="statSplitCount">5건</strong>
-        <span>⚖️ 입법소관·집행기관 분리</span>
-      </div>
-      <div class="qstat" onclick="jumpFilter('ETHICS')">
-        <strong id="statEthicsCount">7개 기관</strong>
-        <span>📜 AI 윤리기준·KS표준 보유</span>
-      </div>
-      <div class="qstat" onclick="switchTab('ethics-history')">
-        <strong>국내 13 · 국제 12</strong>
-        <span>🌐 윤리기준·최신 국제표준 원문</span>
-      </div>
-      <div class="qstat" onclick="switchTab('public-ethics')">
-        <strong>68개 문항</strong>
-        <span>☑️ 공공 AI 자율점검 시뮬레이터</span>
-      </div>
-    </div>
-  </div>
 
   <div class="tabs-wrap">
     <nav class="tabs" role="tablist">
@@ -1669,7 +1556,7 @@
 <div id="checklistPrintSheet" aria-hidden="true"></div>
 
 <footer>
-  대한민국 AI 관련 입법권한 및 부처별 법령 원문 가이드 (v8) · Standalone HTML (전 법령 현행 자동연동 · GitHub Pages 퍼블리싱 최적화)
+  대한민국 AI 관련 입법권한 및 부처별 법령 원문 가이드 (v9) · Standalone HTML (전 법령 현행 자동연동 · GitHub Pages 퍼블리싱 최적화)
 </footer>
 
 <script>
@@ -1760,30 +1647,6 @@ function domainTagClass(d) {
   return 'tag-abuse';
 }
 
-function renderDomainChart() {
-  const domains = [
-    { key: '안전·신뢰', label: '③ AI 안전·신뢰', color: '#463578' },
-    { key: '융합(AX)', label: '② AI 융합(AX)', color: '#2c7d67' },
-    { key: '발전', label: '① AI 발전', color: '#2554b0' },
-    { key: '오남용 방지', label: '④ AI 오남용 방지', color: '#b83b3b' }
-  ];
-  const counts = domains.map(d => ({
-    ...d,
-    count: MINISTRIES.filter(m => m.domains.includes(d.key)).length
-  }));
-  const maxVal = Math.max(...counts.map(c => c.count), 1);
-
-  document.getElementById('domainChartBars').innerHTML = counts.map(c => `
-    <div class="bar-row" style="cursor:pointer;" onclick="jumpFilter('${c.key}')">
-      <div class="bar-label">${c.label}</div>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c.count/maxVal)*100)}%;background:${c.color};"></div></div>
-      <div class="bar-num">${c.count}건</div>
-    </div>
-  `).join('');
-
-  document.getElementById('statSplitCount').textContent = MINISTRIES.filter(m => m.split_flag).length + '건';
-  document.getElementById('statEthicsCount').textContent = MINISTRIES.filter(m => m.has_ethics).length + '개 기관';
-}
 
 function getFilteredMinistries() {
   const q = state.search.trim().toLowerCase();
@@ -2118,7 +1981,7 @@ function exportMinistriesCSV() {
       ]);
     });
   });
-  downloadCSV(rows, 'korea_ai_legislative_authority_v8_2026.csv');
+  downloadCSV(rows, 'korea_ai_legislative_authority_v9_2026.csv');
 }
 
 
@@ -2198,7 +2061,7 @@ function printChecklistPDF() {
         <td class="c-center">${item.min_stage <= 1 ? '●' : ''}</td>
         <td class="c-center">${item.min_stage <= 2 ? '●' : ''}</td>
         <td class="c-center">●</td>
-        <td class="c-center" style="font-size:11pt;font-weight:700;color:${isChecked ? '#1f6351' : '#9ca3af'};">${isChecked ? '☑' : '☐'}</td>
+        <td class="c-center" style="font-size:11pt;font-weight:700;color:${isChecked ? '#0f766e' : '#9ca3af'};">${isChecked ? '☑' : '☐'}</td>
       </tr>
     `;
   }).join('');
@@ -2251,7 +2114,6 @@ window.addEventListener('afterprint', () => {
   document.body.classList.remove('print-checklist-only');
 });
 
-renderDomainChart();
 renderMinistries();
 renderBasicAct();
 renderEthicsTimeline();
