@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대한민국 AI 입법총람 &amp; 공공·부처 윤리기준 종합 대시보드 (v5 · 2026)</title>
+<style>
+  :root {
+    /* Palette: Calm Purple & Soft Sage Green */
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface-alt: #f8f9fc;
+    --text: #171923;
+    --text-muted: #475467;
+    --text-light: #667085;
+    --primary: #463578;
+    --primary-dark: #2c2052;
+    --primary-mid: #5e499c;
+    --primary-light: #f4f1fc;
+    --primary-border: #dfd6f6;
+    --accent: #2c7d67;
+    --accent-dark: #1e5e4d;
+    --accent-light: #eef8f4;
+    --accent-border: #bfe5d6;
+    --blue: #2554b0;
+    --blue-light: #eef4ff;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --danger: #9f2323;
+    --danger-light: #fef2f2;
+    --border: #e4e7f0;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 2px 10px rgba(23, 25, 35, 0.045), 0 1px 3px rgba(23, 25, 35, 0.03);
+
+    /* Typographic Scale (Clear Hierarchical Steps) */
+    --fs-h1: 28px;        /* Level 1: 페이지 대제목 */
+    --fs-h2: 21px;        /* Level 2: 섹션 제목 */
+    --fs-h3: 17.5px;      /* Level 3: 카드·소섹션 제목 */
+    --fs-lead: 15.5px;    /* Level 4: 리드문·헤더 설명 */
+    --fs-body: 14.5px;    /* Level 5: 본문·표 셀·점검 문항 */
+    --fs-ui: 14px;        /* Level 6: 탭·버튼·검색창·법령 링크 */
+    --fs-sub: 13px;       /* Level 7: 보조 텍스트·필터·소관/집행 박스 */
+    --fs-caption: 12px;   /* Level 8: 배지·메타데이터·각주 */
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: var(--fs-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout Container */
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 36px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #271d48 0%, #463578 58%, #2a6e5b 100%);
+    color: #fff;
+    padding: 46px 0 60px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .header-copy {
+    flex: 1;
+    min-width: 300px;
+    max-width: 880px;
+  }
+  .badge-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.26);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.01em;
+  }
+  header h1 {
+    margin: 0 0 12px;
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+  }
+  header p.header-desc {
+    margin: 0;
+    color: rgba(255,255,255,0.9);
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+  }
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 6px;
+  }
+  .btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: var(--fs-ui);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-light {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-accent:hover { background: var(--accent-dark); }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--surface-alt); border-color: #cbd1df; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin: -30px auto 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 7px 0 6px;
+    line-height: 1.25;
+  }
+  .kpi-sub {
+    font-size: var(--fs-sub);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Domain Visual Strip */
+  .viz-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .viz-title {
+    font-size: var(--fs-ui);
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .viz-hint {
+    font-size: var(--fs-caption);
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 136px 1fr 48px;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--fs-sub);
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+  .bar-row:hover {
+    background: var(--surface-alt);
+  }
+  .bar-label {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .bar-track {
+    height: 11px;
+    background: #edf0f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .bar-num {
+    text-align: right;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .quick-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .qstat {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .qstat:hover {
+    border-color: var(--primary-mid);
+    background: var(--primary-light);
+  }
+  .qstat strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 3px;
+  }
+  .qstat span {
+    font-size: var(--fs-sub);
+    color: var(--text-muted);
+  }
+
+  /* Sticky Tabs */
+  .tabs-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(245, 246, 250, 0.96);
+    backdrop-filter: blur(6px);
+    padding-top: 10px;
+    margin-bottom: 26px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 13px 18px;
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    margin-bottom: -2px;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 260px;
+    padding: 12px 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-ui);
+    outline: none;
+    background: #fff;
+    color: var(--text);
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(70,53,120,0.12);
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: var(--fs-sub);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--primary); }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .pill-accent.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .view-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .view-toggle button {
+    border: none;
+    background: var(--surface);
+    padding: 10px 16px;
+    font-size: var(--fs-sub);
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .view-toggle button.active {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .result-meta {
+    font-size: var(--fs-sub);
+    color: var(--text-muted);
+    margin: 0 2px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Ministry Cards (Spacious 2-column grid on desktop) */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--primary-border);
+    box-shadow: 0 6px 18px rgba(70, 53, 120, 0.07);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .card-cat {
+    font-size: var(--fs-sub);
+    color: var(--text-light);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .tag-dev { background: var(--blue-light); color: var(--blue); }
+  .tag-ax { background: var(--accent-light); color: var(--accent-dark); }
+  .tag-safe { background: var(--primary-light); color: var(--primary); }
+  .tag-abuse { background: var(--danger-light); color: var(--danger); }
+  .tag-split { background: var(--warn-light); color: var(--warn); border: 1px solid #fde68a; }
+  .tag-fixed { background: #e6f7ef; color: #166534; border: 1px solid #a7dfc4; }
+  .tag-soft { background: #f3e8ff; color: #6b21a8; border: 1px solid #e4ccff; }
+
+  .org-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: var(--fs-sub);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    line-height: 1.55;
+  }
+  .org-box div strong {
+    display: block;
+    font-size: var(--fs-caption);
+    color: var(--text-light);
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+  .scope-text {
+    font-size: var(--fs-body);
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.72;
+  }
+  .law-list {
+    list-style: none;
+    padding: 16px 0 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    border-top: 1px solid var(--border);
+  }
+  .law-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .law-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .law-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--fs-ui);
+    line-height: 1.5;
+  }
+  .law-link:hover { text-decoration: underline; }
+  .law-nolink {
+    color: #1f2937;
+    font-weight: 700;
+    font-size: var(--fs-ui);
+    line-height: 1.5;
+  }
+  .copy-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-light);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+  .law-meta {
+    font-size: var(--fs-caption);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+  .law-type {
+    background: #eef1f6;
+    color: #344054;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .law-type-soft {
+    background: #f3e8ff;
+    color: #6b21a8;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+
+  /* Tables & Section Cards */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-body);
+  }
+  th, td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.68;
+  }
+  th {
+    background: #f8f9fc;
+    font-size: var(--fs-sub);
+    font-weight: 800;
+    color: #344054;
+    white-space: nowrap;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fbfafe; }
+
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .section-card h2 {
+    margin: 0 0 12px;
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .section-card h3 {
+    margin: 28px 0 14px;
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .section-card p.lead {
+    margin: 0 0 22px;
+    font-size: var(--fs-lead);
+    color: var(--text-muted);
+    line-height: 1.72;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .matrix-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    background: var(--surface-alt);
+  }
+  .matrix-box h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--primary);
+  }
+  .matrix-box p {
+    margin: 0;
+    font-size: var(--fs-body);
+    color: var(--text-muted);
+    line-height: 1.68;
+  }
+  .callout {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 18px 22px;
+    border-radius: 8px;
+    font-size: var(--fs-body);
+    color: #2d2250;
+    margin: 20px 0 24px;
+    line-height: 1.72;
+  }
+  .callout-accent {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    color: #154e3f;
+  }
+  .callout a { color: var(--primary-mid); font-weight: 700; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 22px 0 26px;
+  }
+  .stat-mini {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-mini .num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.25;
+  }
+  .stat-mini .lbl {
+    font-size: var(--fs-sub);
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    border-left: 2px solid var(--primary-border);
+    margin: 22px 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .tl-item {
+    position: relative;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .tl-item.tl-hl {
+    background: var(--accent-light);
+    border-color: var(--accent-border);
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--primary-border);
+  }
+  .tl-item.tl-hl::before { background: var(--accent); }
+  .tl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tl-date {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: var(--fs-lead);
+  }
+  .tl-title {
+    font-weight: 800;
+    font-size: 16.5px;
+    color: var(--text);
+  }
+  .tl-desc {
+    font-size: var(--fs-body);
+    color: var(--text-muted);
+    margin: 6px 0 0;
+    line-height: 1.72;
+  }
+
+  /* 6 Standards */
+  .std-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .std-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .std-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .std-title {
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .std-summary {
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.55;
+  }
+  .std-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: var(--fs-body);
+    color: var(--text-muted);
+    line-height: 1.68;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .std-foot {
+    font-size: var(--fs-sub);
+    color: var(--text-muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 15px;
+    line-height: 1.65;
+  }
+
+  /* Process Steps */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .flow-step {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .flow-step strong {
+    display: block;
+    color: var(--primary);
+    font-size: var(--fs-lead);
+    margin-bottom: 6px;
+  }
+  .flow-step span {
+    font-size: var(--fs-sub);
+    color: var(--text-muted);
+    display: block;
+    line-height: 1.62;
+  }
+
+  /* Checklist Progress & Category Mini Bars */
+  .progress-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .progress-track {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .cat-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+  }
+  .cat-prog-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: var(--fs-caption);
+  }
+  .cat-prog-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .cat-prog-bar {
+    height: 7px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .cat-prog-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+  .chk-cell {
+    text-align: center;
+    width: 56px;
+  }
+  .chk-cell input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .dot-on { color: var(--accent); font-weight: 800; font-size: 15px; }
+  .dot-off { color: #d1d5db; }
+
+  code {
+    background: rgba(70, 53, 120, 0.08);
+    color: var(--primary-dark);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: var(--fs-sub);
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px 56px;
+    font-size: var(--fs-sub);
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1024px) {
+    .container { padding: 0 22px; }
+    .viz-strip { grid-template-columns: 1fr; gap: 22px; }
+    .card-grid, .std-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    :root {
+      --fs-h1: 22px;
+      --fs-h2: 18.5px;
+      --fs-h3: 16px;
+      --fs-lead: 14.5px;
+      --fs-body: 14px;
+    }
+    .container { padding: 0 16px; }
+    header { padding: 32px 0 44px; }
+    .section-card { padding: 22px 18px; }
+    .card { padding: 20px 18px; }
+    .org-box { grid-template-columns: 1fr; gap: 10px; }
+    .bar-row { grid-template-columns: 115px 1fr 42px; }
+  }
+  @media print {
+    header { background: #463578 !important; -webkit-print-color-adjust: exact; }
+    .toolbar, .header-actions, .tabs-wrap, .copy-btn, .toast { display: none !important; }
+    .tab-panel { display: block !important; margin-bottom: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="header-copy">
+        <span class="badge-date">v5 종합판 (2026.11. 기준) · AI 기본법 + 인공지능데이터행정법 + 공공부문 AI 윤리기준(2026.10.)</span>
+        <h1>대한민국 AI 입법총람 &amp; 부처별 법령·윤리기준 종합 대시보드</h1>
+        <p class="header-desc">헌법·범정부 입법 프레임워크, 26개 중앙부처·독립기구(27개 항목)의 소관·집행 분리 구조, AI 기본법·인공지능데이터행정법 조문 대조, 중앙부처 AI 윤리기준·표준 연혁(11건), 행정안전부 「공공부문 인공지능 윤리기준」 68개 자율점검 시뮬레이터 및 전국 지자체 자치법규(213건)를 한 화면에 통합했습니다.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="exportMinistriesCSV()">📥 부처 법령 CSV</button>
+        <button class="btn btn-light" onclick="exportChecklistCSV()">☑️ 68개 점검표 CSV</button>
+        <button class="btn btn-light" onclick="window.print()">🖨️ 인쇄 / PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">중앙부처·독립기구 수록</div>
+      <div class="kpi-value">26개 기관 / 27개 항목</div>
+      <div class="kpi-sub">국가인권위 포함 · 입법소관 / 집행기관 분리</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">양대 핵심 기본·행정법</div>
+      <div class="kpi-value">AI 기본법 + 데이터행정법</div>
+      <div class="kpi-sub">법률 제21311호('26.1.22.) · 데이터행정법('26.8.28.)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">중앙부처 AI 윤리기준·표준</div>
+      <div class="kpi-value">총 11건 (2020~2026.10.)</div>
+      <div class="kpi-sub">국가 윤리원칙('26.8.) · 행안부 공공윤리('26.10.)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">공공점검표 &amp; 지자체 조례</div>
+      <div class="kpi-value">68개 항목 / 조례 213건</div>
+      <div class="kpi-sub">1~3단계(27/57/68개) 자동저장 · 광역 기본조례 6곳</div>
+    </div>
+  </div>
+
+  <!-- Visual Domain Breakdown -->
+  <div class="viz-strip">
+    <div>
+      <div class="viz-title">
+        <span>범정부 4대 입법 프레임워크별 소관 분포 (복수 영역 포함 · 27개 항목)</span>
+        <span class="viz-hint">막대 클릭 시 해당 영역으로 즉시 필터</span>
+      </div>
+      <div id="domainChartBars" class="bar-group"></div>
+    </div>
+    <div class="quick-stats-grid">
+      <div class="qstat" onclick="jumpFilter('SPLIT')">
+        <strong id="statSplitCount">5건</strong>
+        <span>⚖️ 입법소관·집행기관 분리</span>
+      </div>
+      <div class="qstat" onclick="jumpFilter('ETHICS')">
+        <strong id="statEthicsCount">7개 기관</strong>
+        <span>📜 AI 윤리기준·KS표준 보유</span>
+      </div>
+      <div class="qstat" onclick="switchTab('public-ethics')">
+        <strong>68개 문항</strong>
+        <span>☑️ 공공 AI 자율점검 시뮬레이터</span>
+      </div>
+      <div class="qstat" onclick="switchTab('local')">
+        <strong>213건</strong>
+        <span>🏛️ 전국 지자체 AI 자치법규</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="ministries">1. 부처별 입법·규범 (27)</button>
+      <button class="tab-btn" data-tab="framework">2. 헌법·범정부 프레임워크</button>
+      <button class="tab-btn" data-tab="basic-act">3. AI 기본법·데이터행정법 조문</button>
+      <button class="tab-btn" data-tab="ethics-history">4. 부처별 AI 윤리기준 연혁 (11)</button>
+      <button class="tab-btn" data-tab="public-ethics">5. 공공 AI 윤리기준 · 68개 점검표</button>
+      <button class="tab-btn" data-tab="local">6. 지자체 자치법규 (213)</button>
+      <button class="tab-btn" data-tab="link-guide">7. 링크 고정·조회 가이드</button>
+    </nav>
+  </div>
+
+  <!-- TAB 1: MINISTRIES -->
+  <section id="tab-ministries" class="tab-panel active">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <input id="searchInput" class="search-input" type="text" placeholder="부처명, 집행기관, 법률명, 윤리기준 검색 (예: 인권위, 데이터행정법, KS, 딥페이크, 조달청, lsiSeq)...">
+        <div class="view-toggle">
+          <button id="btnCardView" class="active" onclick="setView('card')">카드 보기</button>
+          <button id="btnTableView" onclick="setView('table')">소관·집행 비교표</button>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div class="filter-pills" id="domainFilters">
+          <button class="pill active" data-domain="ALL">전체 (27)</button>
+          <button class="pill" data-domain="발전">① AI 발전</button>
+          <button class="pill" data-domain="융합(AX)">② AI 융합(AX)</button>
+          <button class="pill" data-domain="안전·신뢰">③ AI 안전·신뢰</button>
+          <button class="pill" data-domain="오남용 방지">④ AI 오남용 방지</button>
+          <button class="pill" data-domain="SPLIT">⚖️ 소관·집행 분리</button>
+          <button class="pill pill-accent" data-domain="ETHICS">📜 윤리기준·가이드라인 보유</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-meta">
+      <span id="resultCount">총 27개 항목 표시 중</span>
+      <span>💡 <span class="tag tag-fixed" style="padding:2px 7px;">시점고정</span> = <code>lsiSeq</code>/<code>lsId</code> 고정 링크 &nbsp;·&nbsp; <span class="tag tag-soft" style="padding:2px 7px;">연성규범</span> = 윤리기준·가이드라인·국가표준(KS)</span>
+    </div>
+
+    <div id="ministryContainer"></div>
+  </section>
+
+  <!-- TAB 2: CONSTITUTION & FRAMEWORK -->
+  <section id="tab-framework" class="tab-panel">
+    <div class="section-card">
+      <h2>헌법 및 법체계상 대한민국 AI 입법·규범 4층 구조</h2>
+      <p class="lead">국회의 법률 제정권, 행정부의 행정입법권, 지자체의 자치입법권(경성규범)에 더해 기술 발전 속도에 선제 대응하는 중앙부처의 예방적·자율적 윤리기준·국가표준(연성규범)이 유기적으로 결합된 구조입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:170px;">권한 주체</th>
+              <th style="width:200px;">규범 형식</th>
+              <th>근거 및 권한 내용</th>
+              <th style="width:260px;">공식 원문·조회 링크</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>국회</strong></td>
+              <td>법률 (제정·개정)</td>
+              <td>헌법 제40조 본질적 입법권. AI 기본법, 인공지능데이터행정법 및 산업·의료·금융·고용 등 개별 법률 제·개정.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95">대한민국헌법 (국가법령정보센터)</a><br>
+                <a class="law-link" target="_blank" rel="noopener" href="https://likms.assembly.go.kr/bill/main.do">국회 의안정보시스템</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>대통령·행정부</strong></td>
+              <td>법률안 제출권<br>대통령령(시행령)<br>총리령·부령(시행규칙)<br>행정규칙(고시)</td>
+              <td>헌법 제52조·제75조·제95조. 고영향 AI 기준, 안전성 평가, 자동화된 결정 조치 기준 등 위임 사항 구체화.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://opinion.lawmaking.go.kr/">국민참여입법센터 (입법예고·현황)</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>중앙부처·독립기구</strong></td>
+              <td>법정 윤리기준·가이드라인<br>국가표준(KS)·자율점검표</td>
+              <td>AI 기본법 제27조(국가 AI 윤리원칙), 인공지능데이터행정법 제31조(공공부문 AI 윤리기준) 등 법률 위임 또는 부처 고유 권한에 따른 예방적·자율적 규범.</td>
+              <td>
+                <span>본 대시보드 <a href="#" class="law-link" onclick="switchTab('ethics-history');return false;">4번</a> · <a href="#" class="law-link" onclick="switchTab('public-ethics');return false;">5번 탭</a>에서 11건 연혁 및 68개 점검표 조회</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>지방자치단체</strong></td>
+              <td>자치법규 (조례·규칙)</td>
+              <td>헌법 제117조. 법령 범위 내 지역 공공행정 AI 활용, AI 윤리·영향평가 및 지역 AI 산업 육성 조례 제정.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/ordinSc.do?menuId=menu3">국가법령정보센터 자치법규 검색</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>범정부 AI 입법 총괄·조정 체계 (「대한민국 인공지능 입법 프레임워크」)</h2>
+      <p class="lead">22대 국회에서 AI 관련 법안 발의가 479건으로 급증함에 따라 <strong>국가인공지능전략위원회</strong>가 2026년 11월 6일 제3차 전체회의에서 범정부 입법 조정 기준을 확정했습니다.</p>
+      <div class="callout">
+        <strong>공식 원문 자료:</strong> &nbsp;
+        <a target="_blank" rel="noopener" href="https://www.aikorea.go.kr/web/board/brdDetail.do?menu_cd=000012&num=1099">국가인공지능전략위원회 제3차 전체회의 보도자료 (2026.11.06.)</a> &nbsp;|&nbsp;
+        <a target="_blank" rel="noopener" href="https://www.aikorea.go.kr/web/board/fileDownload/2238.do">「대한민국 인공지능 입법 프레임워크(안)」 원문 파일 다운로드</a>
+      </div>
+      <div class="matrix-grid">
+        <div class="matrix-box">
+          <h3>① 진흥법: AI 발전</h3>
+          <p>AI 기술·인프라·인재·데이터·전력망·세제·공공조달 등 국가 AI 역량 확충 (과기정통부·기후에너지환경부·재정경제부·지식재산처·중기부 등).</p>
+        </div>
+        <div class="matrix-box">
+          <h3>② 진흥법: AI 융합(AX) 촉진</h3>
+          <p>제조·의료·교육·농업·모빌리티·해양·공공·국방 등 도메인별 AX 전환과 규제 특례 (산업통상부·복지부·행안부·국토부·해수부·농식품부·교육부·국방부 등).</p>
+        </div>
+        <div class="matrix-box">
+          <h3>③ 규제법: AI 안전·신뢰 확보</h3>
+          <p>고영향 AI 책무·영향평가, 공공 AI 윤리, 자동화된 결정 권리, 의료기기 인허가, 채용·금융 공정성, 인권·사이버안보 (과기정통부·행안부·개보위·식약처·고용부·금융위·국정원·인권위·법제처 등).</p>
+        </div>
+        <div class="matrix-box">
+          <h3>④ 규제법: AI 오남용 방지</h3>
+          <p>딥페이크 성착취물 처벌·피해자 삭제지원, 선거 딥페이크 금지, 허위조작정보·다크패턴 등 악용 방지 (법무부·성평등가족부·방미통위·선관위·공정위 등).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: AI BASIC ACT & DATA ADMIN ACT -->
+  <section id="tab-basic-act" class="tab-panel">
+    <div class="section-card">
+      <h2>AI 기본법(법률 제21311호) · 인공지능데이터행정법 핵심 조문 대조표</h2>
+      <p class="lead">AI 기본법(2026.1.20. 개정 / 2026.1.22. 시행)의 핵심 의무 조문 및 제27조(윤리원칙)와, 2026년 8월 28일 개정 시행된 <strong>「인공지능 및 데이터 기반 행정 활성화에 관한 법률」 제31조(공공기관 윤리기준)</strong>의 법적 연계 구조를 함께 정리했습니다.</p>
+      <div class="callout">
+        <strong>고정·공식 원문 링크:</strong> &nbsp;
+        <a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791">AI 기본법 본문 (lsiSeq=282791)</a> &nbsp;|&nbsp;
+        <a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288781">AI 기본법 시행령 (lsiSeq=288781)</a> &nbsp;|&nbsp;
+        <a target="_blank" rel="noopener" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EB%B0%8F%EB%8D%B0%EC%9D%B4%ED%84%B0%EA%B8%B0%EB%B0%98%ED%96%89%EC%A0%95%ED%99%9C%EC%84%B1%ED%99%94%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0">인공지능데이터행정법 원문</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:140px;">근거 법률</th>
+              <th style="width:120px;">조문</th>
+              <th style="width:200px;">현행 조문명</th>
+              <th>핵심 내용 및 2026년 개정 반영</th>
+              <th style="width:240px;">하위규범·타법 연계</th>
+              <th style="width:230px;">거버넌스·실무 체크포인트</th>
+            </tr>
+          </thead>
+          <tbody id="basicActBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ETHICS GUIDELINES TIMELINE -->
+  <section id="tab-ethics-history" class="tab-panel">
+    <div class="section-card">
+      <h2>중앙부처 AI 윤리기준·가이드라인·국가표준(KS) 제정 연혁 (2020~2026.10.)</h2>
+      <p class="lead">급속한 AI 발전 속도에 맞춰 사후 규제보다 예방적·자율적 규범을 정립해 온 대한민국 중앙부처·독립기구의 주요 AI 윤리기준·가이드라인·국가표준 11건을 연도순으로 정리했습니다.</p>
+
+      <div class="filter-pills" id="ethicsYearFilters" style="margin-bottom:18px;">
+        <button class="pill active" data-year="ALL">전체 (11건)</button>
+        <button class="pill" data-year="2026">2026년 최신 (3건)</button>
+        <button class="pill" data-year="2025">2025년</button>
+        <button class="pill" data-year="2023">2023년 (KS표준)</button>
+        <button class="pill" data-year="2022">2022년</button>
+        <button class="pill" data-year="2021">2021년</button>
+        <button class="pill" data-year="2020">2020년</button>
+      </div>
+
+      <div id="ethicsTimelineContainer" class="timeline"></div>
+    </div>
+
+    <div class="section-card">
+      <h2>참고: 국제표준(ISO/IEC) 및 해외 주요국 AI 윤리·공공 활용 규범 사례</h2>
+      <p class="lead">행정안전부 「공공부문 인공지능 윤리기준」(2026.10.) 수립 시 검토·반영된 국제표준 및 주요국 공공 AI 윤리 동향입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:170px;">국가·기구</th>
+              <th style="width:150px;">제정·발표 시기</th>
+              <th style="width:300px;">규범·표준명</th>
+              <th>주요 특징 및 국내 연계 포인트</th>
+            </tr>
+          </thead>
+          <tbody id="globalRefsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PUBLIC SECTOR AI ETHICS & 68 CHECKLIST -->
+  <section id="tab-public-ethics" class="tab-panel">
+    <div class="section-card">
+      <h2>행정안전부 「공공부문 인공지능 윤리기준」 (2026.10.) 개요 및 체계</h2>
+      <p class="lead"><strong>법적 근거:</strong> 「인공지능 및 데이터 기반 행정 활성화에 관한 법률」 제31조('26.8.28. 시행) 및 「AI 기본법」 제27조 &nbsp;·&nbsp; <strong>국정과제:</strong> 이재명 정부 123대 국정과제(세계 최고 AI 민주정부 실현 - 공공 AI 신뢰기반 - 공무원의 AI 윤리 내재화)</p>
+
+      <div class="callout callout-accent">
+        <strong>적용기관 (인공지능데이터행정법 제2조제5호):</strong> 중앙행정기관, 지방자치단체, 공공기관 및 지방공사·공단 &nbsp;|&nbsp;
+        <strong>적용주체:</strong> AI 기술을 도입·활용하고 서비스를 제공하는 공공부문 종사자 &nbsp;|&nbsp;
+        <strong>목표:</strong> 공공부문 인공지능을 통한 <strong>행정혁신 촉진</strong>과 <strong>국민신뢰 구축</strong>
+      </div>
+
+      <h3>① 3대 관점 × 6대 윤리기준 상세 (관련 법령 근거 및 행정 적용 예시)</h3>
+      <div id="sixStandardsGrid" class="std-grid"></div>
+
+      <h3>② 4단계 이행 절차 및 주체</h3>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <strong>1단계. 준비 (적용기관)</strong>
+          <span>기관 내 AI 도입·활용 현황 분석 및 적용 단계(1~3단계) 식별</span>
+        </div>
+        <div class="flow-step">
+          <strong>2단계. 점검 (적용기관)</strong>
+          <span>AI 윤리기준 68개 세부 자율점검항목 단계별(27/57/68개) 확인</span>
+        </div>
+        <div class="flow-step">
+          <strong>3단계. 조정 (적용기관)</strong>
+          <span>점검 결과 미흡 사항 도출 및 서비스·데이터·운영체계 보완 조정</span>
+        </div>
+        <div class="flow-step">
+          <strong>4단계. 환류 (적용기관·행정안전부)</strong>
+          <span>윤리기준 반영 사항 상시 모니터링 및 공공 AI 점검 체계 지속 개선</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>공공 AI 윤리기준 세부 자율점검표 (총 68개 항목 · 3단계 시뮬레이터)</h2>
+      <p class="lead">도입하려는 공공 AI 서비스의 활용 수준(1단계 적용 / 2단계 응용 / 3단계 융합)을 선택해 필수 점검항목을 필터링하고, 좌측 체크박스로 이행 여부를 직접 점검할 수 있습니다. 체크 상태는 브라우저에 자동 저장되며 CSV로 내보낼 수 있습니다.</p>
+
+      <div class="toolbar" style="margin-bottom:20px;">
+        <div class="toolbar-row">
+          <div class="filter-pills" id="stageFilters">
+            <button class="pill pill-accent active" data-stage="3">3단계: 융합 · AI 자율결정 기반 (전체 68개)</button>
+            <button class="pill pill-accent" data-stage="2">2단계: 응용 · AI 의사결정 지원 (57개)</button>
+            <button class="pill pill-accent" data-stage="1">1단계: 적용 · AI 기초 활용 (27개)</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="checkAllVisible()">현재 표시 전체 체크</button>
+            <button class="btn btn-outline" onclick="resetChecks()">체크 초기화</button>
+            <button class="btn btn-accent" onclick="exportChecklistCSV()">📥 점검결과 CSV 저장</button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <input id="chkSearch" class="search-input" type="text" placeholder="점검 문항, 중항목, 소항목 검색 (예: 편향성, 프롬프트, 외부 감사, 이의제기)...">
+          <div class="filter-pills" id="majorFilters">
+            <button class="pill active" data-major="ALL">전체 (68)</button>
+            <button class="pill" data-major="공공성">공공성 (8)</button>
+            <button class="pill" data-major="형평성">형평성 (12)</button>
+            <button class="pill" data-major="투명성">투명성 (13)</button>
+            <button class="pill" data-major="책임성">책임성 (12)</button>
+            <button class="pill" data-major="안전성">안전성 (15)</button>
+            <button class="pill" data-major="프라이버시 보호">프라이버시 보호 (8)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:var(--fs-ui);font-weight:700;gap:12px;flex-wrap:wrap;">
+            <span id="stageGuideText">3단계(융합): 자율주행 차량, 스마트 교통제어, 홍수 예·경보 시스템 등 (68개 전체 점검)</span>
+            <span id="chkProgressLabel" style="color:var(--accent);">이행률: 0 / 68 (0%)</span>
+          </div>
+          <div class="progress-track"><div id="chkProgressFill" class="progress-fill"></div></div>
+        </div>
+        <div id="catProgressGrid" class="cat-progress-grid"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="chk-cell">이행</th>
+              <th style="width:56px;">No</th>
+              <th style="width:124px;">대항목</th>
+              <th style="width:170px;">중항목</th>
+              <th style="width:150px;">소항목</th>
+              <th>세부 자율점검 사항</th>
+              <th style="width:62px;text-align:center;">1단계</th>
+              <th style="width:62px;text-align:center;">2단계</th>
+              <th style="width:62px;text-align:center;">3단계</th>
+            </tr>
+          </thead>
+          <tbody id="checklistBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:var(--fs-caption);color:var(--text-light);margin:14px 2px 0;line-height:1.6;">
+        * 참고: 행정안전부 원문 요약표(p.11)는 '투명성(12개)'으로 표기되어 있으나, 붙임 세부 자율점검 사항(p.13)은 설명 가능성 항목이 26·27번 두 문항으로 나뉘어 투명성 21~33번(13개 문항), 전체 1~68번(총 68개 문항)으로 구성되어 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 6: LOCAL ORDINANCES -->
+  <section id="tab-local" class="tab-panel">
+    <div class="section-card">
+      <h2>지방자치단체 AI 자치법규 전수 집계 (전국 213건)</h2>
+      <p class="lead">국가법령정보센터 자치법규 기준 '인공지능' 키워드 전수 분석 결과와 유형별 대표 조례를 정리했습니다. 지자체는 행정안전부 「공공부문 인공지능 윤리기준」의 직접 적용기관이기도 합니다.</p>
+      <div class="stat-row">
+        <div class="stat-mini"><div class="num">213건</div><div class="lbl">전국 AI 관련 자치법규 총계</div></div>
+        <div class="stat-mini"><div class="num">58건</div><div class="lbl">AI 핵심 단독·전담 조례</div></div>
+        <div class="stat-mini"><div class="num">11건</div><div class="lbl">공공행정 AI 활용·관리 조례</div></div>
+        <div class="stat-mini"><div class="num">6곳</div><div class="lbl">광역자치단체 AI 기본조례</div></div>
+        <div class="stat-mini"><div class="num">6곳</div><div class="lbl">AI 영향평가 포함 기초지자체</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:240px;">자치법규 유형</th>
+              <th>주요 규율 내용</th>
+              <th style="width:360px;">대표 조례 및 원문 조회</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>광역 AI 기본·산업육성 조례 (6곳)</strong></td>
+              <td>지역 AI 기본계획 수립, AI 위원회 설치, AI 기업·인재 육성 및 윤리·신뢰 기반 조성.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/%EC%9E%90%EC%B9%98%EB%B2%95%EA%B7%9C/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%82%B0%EC%97%85%EC%9C%A1%EC%84%B1%EB%B0%8F%EC%A7%80%EC%9B%90%EC%97%90%EA%B4%80%ED%95%9C%EC%A1%B0%EB%A1%80">서울특별시 인공지능 산업 육성 및 지원에 관한 조례</a><br>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/%EC%9E%90%EC%B9%98%EB%B2%95%EA%B7%9C/%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80">경기도 인공지능 기본조례</a><br>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/%EC%9E%90%EC%B9%98%EB%B2%95%EA%B7%9C/%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%82%B0%EC%97%85%EC%9C%A1%EC%84%B1%EB%B0%8F%EC%A7%80%EC%9B%90%EC%97%90%EA%B4%80%ED%95%9C%EC%A1%B0%EB%A1%80">광주광역시 인공지능산업 육성 및 지원에 관한 조례</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>공공행정 AI 활용·개인정보 안전관리 조례 (11건)</strong></td>
+              <td>지자체 행정업무에 AI 도입 시 개인정보 안전성 점검, 보안 관리 및 책임자 지정 규정.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/ordinInfoP.do?ordinSeq=2176037">이천시 개인정보 보호 조례 (ordinSeq=2176037 · 고정링크)</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>AI 영향평가·윤리 포함 기초조례 (6곳)</strong></td>
+              <td>기초지자체 차원의 AI 활용 전 사전 영향평가, 주민 권익 보호 및 취약계층 접근성 보장.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/ordinSc.do?menuId=menu3">국가법령정보센터 자치법규에서 '인공지능 영향평가' 직접 검색</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>교육·복지·돌봄 등 분야별 융합 조례</strong></td>
+              <td>AI 디지털 교육, AI 기반 독거노인 돌봄·안전 모니터링, 스마트도시 AI 교통·방범 서비스.</td>
+              <td>
+                <a class="law-link" target="_blank" rel="noopener" href="https://www.law.go.kr/ordinSc.do?menuId=menu3">국가법령정보센터 자치법규 '인공지능' 전수 검색 바로가기</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: LINK STABILITY GUIDE -->
+  <section id="tab-link-guide" class="tab-panel">
+    <div class="section-card">
+      <h2>법령 링크 안정성 관리 및 시점 고정 조회 가이드</h2>
+      <p class="lead">국가법령정보센터(<code>law.go.kr</code>)의 한글 법령명 URL은 개정 시 자동 최신본으로 전환됩니다. 연구·감사·컨설팅 보고서에서 특정 시점을 고정 인용할 때는 아래 기준을 활용합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:230px;">URL 유형</th>
+              <th style="width:360px;">형식 예시</th>
+              <th>특징 및 활용 용도</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>시점 고정 링크 (lsiSeq / ordinSeq)</strong></td>
+              <td><code>https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791</code></td>
+              <td>특정 개정 차수·시행일 버전으로 영구 고정됨. 컨설팅 보고서, 논문 각주, 규제 준수 시점 증빙에 필수.</td>
+            </tr>
+            <tr>
+              <td><strong>연혁·개정문 고정 링크 (lsId)</strong></td>
+              <td><code>https://law.go.kr/LSW/lsRvsDocListP.do?lsId=014216...</code></td>
+              <td>법령 고유 ID 기준으로 전체 개정이력 및 제·개정 이유를 시계열로 추적 가능.</td>
+            </tr>
+            <tr>
+              <td><strong>현행 최신본 링크 (한글 URL)</strong></td>
+              <td><code>https://www.law.go.kr/법령/인공지능및데이터기반행정활성화에관한법률</code></td>
+              <td>접속 시점의 최신 시행 법령으로 자동 연결. 상시 모니터링 및 실시간 현행법 확인용.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:22px;">
+        <strong>검증된 시점 고정 링크 요약 (클릭 시 복사 가능):</strong><br>
+        • AI 기본법 (법률 제21311호, 2026.1.22. 시행): <code>lsiSeq=282791</code> <button class="copy-btn" onclick="copyText('https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791')">링크 복사</button><br>
+        • AI 기본법 시행령 (2026.1.22. 시행): <code>lsiSeq=288781</code> <button class="copy-btn" onclick="copyText('https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288781')">링크 복사</button><br>
+        • 행정기본법 제20조(자동적 처분): <code>lsiSeq=269955</code> <button class="copy-btn" onclick="copyText('https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=269955&joNo=0020&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR')">링크 복사</button><br>
+        • 산업 디지털 전환 및 인공지능 활용 촉진법: <code>lsId=014216</code> <button class="copy-btn" onclick="copyText('https://law.go.kr/LSW/lsRvsDocListP.do?lsId=014216&chrClsCd=010202&lsRvsGubun=all')">링크 복사</button><br>
+        • 디지털의료제품법: <code>lsiSeq=259299</code> <button class="copy-btn" onclick="copyText('https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=259299')">링크 복사</button><br>
+        • 자율운항선박 개발 및 상용화 촉진에 관한 법률: <code>lsiSeq=281889</code> <button class="copy-btn" onclick="copyText('https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281889')">링크 복사</button><br>
+        • 이천시 개인정보 보호 조례: <code>ordinSeq=2176037</code> <button class="copy-btn" onclick="copyText('https://www.law.go.kr/ordinInfoP.do?ordinSeq=2176037')">링크 복사</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast">복사되었습니다</div>
+
+<footer>
+  대한민국 AI 입법총람 &amp; 공공·부처 윤리기준 종합 대시보드 v5 · Standalone HTML (GitHub Pages 바로 퍼블리싱 가능)
+</footer>
+
+<script>
+const MINISTRIES = [{"id": 1, "category": "AI 발전·신뢰·국가윤리 총괄", "domain": "발전", "domains": ["발전", "안전·신뢰"], "authority": "과학기술정보통신부", "enforcement": "과학기술정보통신부 · NIA · NIPA · 인공지능안전연구소", "split_flag": false, "has_ethics": true, "scope": "AI 기본법 총괄 소관. 국가 AI 기본계획, 인공지능안전연구소·정책센터 지정, 학습용데이터 통합제공시스템, AI 집적단지, 고영향 AI 확인 및 안전·신뢰·국가 인공지능 윤리원칙(제27조) 제정·전면개정 권한.", "laws": [{"name": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 (AI 기본법)", "type": "법률", "meta": "법률 제21311호 · 2026.1.20. 개정 / 2026.1.22. 시행 · lsiSeq=282791", "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791", "fixed": true}, {"name": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 시행령", "type": "대통령령", "meta": "시행 2026.1.22. · lsiSeq=288781", "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288781", "fixed": true}, {"name": "지능정보화 기본법", "type": "법률", "meta": "제3조제4항(공정한 기회) · 제4조제3항(안전성·신뢰성·공정성)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%8A%A5%EC%A0%95%EB%B3%B4%ED%99%94%EA%B8%B0%EB%B3%B8%EB%B2%95", "fixed": false}, {"name": "데이터 산업진흥 및 이용촉진에 관한 기본법", "type": "법률", "meta": "현행 법령 원문 (국가법령정보센터)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EB%B0%8F%EC%9D%B4%EC%9A%A9%EC%B4%89%EC%A7%84%EC%97%90%EA%B4%80%ED%95%9C%EA%B8%B0%EB%B3%B8%EB%B2%95", "fixed": false}, {"name": "국가 인공지능 윤리원칙 (전면 개정)", "type": "윤리기준", "meta": "2026.8. 개정 · 3대 가치(인간 존엄성·사회 공공선·인류의 지속가능성), 7대 원칙(인간중심성 등)", "url": "", "fixed": false}, {"name": "2025 인공지능 윤리기준 실천을 위한 자율점검표(안) / 사람이 중심이 되는 AI 윤리기준", "type": "윤리기준", "meta": "2020.12. 제정(3대 원칙·10대 요건) · 2025.2. 자율점검표(안) 배포", "url": "", "fixed": false}]}, {"id": 2, "category": "개인정보·자동화 결정·공공AX 프라이버시", "domain": "안전·신뢰", "domains": ["안전·신뢰", "오남용 방지"], "authority": "개인정보 보호위원회", "enforcement": "개인정보 보호위원회 · 한국인터넷진흥원(KISA)", "split_flag": false, "has_ethics": true, "scope": "AI 학습용 개인정보·가명정보 처리 기준, 사생활 보호 시책(제5조제1항), 자동화된 결정 거부권·설명요구권 고시 및 AI 개인정보보호 원칙·공공AX 프라이버시 보호 안내서 제정 권한.", "laws": [{"name": "개인정보 보호법", "type": "법률", "meta": "제5조제1항(사생활 보호 시책) · 제37조의2(자동화된 결정에 대한 권리 등)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95", "fixed": false}, {"name": "자동화된 결정에 대한 개인정보처리자의 조치 기준", "type": "행정규칙(고시)", "meta": "개인정보 보호위원회 고시 현행 원문", "url": "https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EC%9E%90%EB%8F%99%ED%99%94%EB%90%9C%EA%B2%B0%EC%A0%95%EC%97%90%EB%8C%80%ED%95%9C%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EC%9E%90%EC%9D%98%EC%A1%B0%EC%B9%98%EA%B8%B0%EC%A4%80", "fixed": false}, {"name": "공공AX 프라이버시 보호 안내서", "type": "가이드라인", "meta": "2026.7. 제정 · 공공부문 AX 전환 시 개인정보·프라이버시 보호 실무 안내", "url": "", "fixed": false}, {"name": "AI 관련 개인정보보호 6대 원칙", "type": "윤리기준", "meta": "2021.5. 제정 · 6대 원칙(적법성·안전성·투명성·참여성·책임성·공정성)", "url": "", "fixed": false}]}, {"id": 3, "category": "공공 AX·데이터행정·공공부문 AI 윤리", "domain": "융합(AX)", "domains": ["융합(AX)", "발전", "안전·신뢰"], "authority": "행정안전부", "enforcement": "행정안전부(공공인공지능혁신과) · 중앙행정기관 · 지자체 · 공공기관 · 지방공사·공단", "split_flag": false, "has_ethics": true, "scope": "공공부문 AX 전환 및 AI·데이터 기반 행정 총괄. 인공지능데이터행정법 제31조에 따른 공공부문 AI 윤리기준 제정·공표, 공공데이터 학습용 제공, 전자정부·행정절차·정보공개 연계 규율 권한.", "laws": [{"name": "인공지능 및 데이터 기반 행정 활성화에 관한 법률 (인공지능데이터행정법)", "type": "법률", "meta": "2026.8.28. 개정 시행 · 제2조제5호(적용기관) · 제31조(인공지능 활용 윤리기준)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EB%B0%8F%EB%8D%B0%EC%9D%B4%ED%84%B0%EA%B8%B0%EB%B0%98%ED%96%89%EC%A0%95%ED%99%9C%EC%84%B1%ED%99%94%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "공공부문 인공지능 윤리기준 (6대 기준 · 68개 자율점검항목)", "type": "윤리기준", "meta": "2026.10. 행정안전부 공표 · 3대 관점(국민·행정·기술), 3단계(27/57/68개) 적용", "url": "", "fixed": false}, {"name": "공공데이터의 제공 및 이용 활성화에 관한 법률 (시행령·시행규칙 포함)", "type": "법률", "meta": "현행 법령 원문 (국가법령정보센터)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EA%B3%B5%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%95", "fixed": false}, {"name": "전자정부법 / 행정절차법 / 공공기관의 정보공개에 관한 법률", "type": "법률", "meta": "공공 AI 편익·접근성(전자정부법 §3·§19), 의견청취·명확성(행정절차법 §5·§52), 정보공개(§3·§6)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%A0%95%EB%B6%80%EB%B2%95", "fixed": false}]}, {"id": 4, "category": "선거 딥페이크 규제", "domain": "오남용 방지", "domains": ["오남용 방지"], "authority": "행정안전부", "enforcement": "중앙선거관리위원회", "split_flag": true, "has_ethics": false, "scope": "입법 소관(행안부)과 집행·단속(중앙선관위) 분리 구조. 선거일 전 90일부터 선거운동 목적의 AI 딥페이크 영상·음향 제작·유포 금지 및 표시 의무 위반 제재.", "laws": [{"name": "공직선거법", "type": "법률", "meta": "제82조의8(딥페이크영상등을 이용한 선거운동) 등", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EC%A7%81%EC%84%A0%EA%B1%B0%EB%B2%95", "fixed": false}]}, {"id": 5, "category": "행정 자동적 처분·법령심사", "domain": "안전·신뢰", "domains": ["안전·신뢰"], "authority": "법제처", "enforcement": "법제처 · 처분 행정청", "split_flag": false, "has_ethics": false, "scope": "AI 등 완전히 자동화된 시스템으로 하는 행정청의 '자동적 처분' 허용 요건 규율(재량 없는 처분 원칙) 및 전 부처 AI 법령안 법제 심사·통합 검색 운영 권한.", "laws": [{"name": "행정기본법 제20조 (자동적 처분)", "type": "법률", "meta": "lsiSeq=269955 · 제20조 직링크", "url": "https://www.law.go.kr/LSW//lsSideInfoP.do?lsiSeq=269955&joNo=0020&joBrNo=00&docCls=jo&urlMode=lsScJoRltInfoR", "fixed": true}, {"name": "국가법령정보센터 지능형 법령검색 (Lawbot)", "type": "공식 포털", "meta": "AI 기반 법령·행정규칙·자치법규 통합 검색", "url": "https://www.law.go.kr/ais/main.do", "fixed": true}]}, {"id": 6, "category": "제조·산업 AX 및 AI 윤리 국가표준(KS)", "domain": "융합(AX)", "domains": ["융합(AX)", "발전", "안전·신뢰"], "authority": "산업통상부 (구 산자부)", "enforcement": "산업통상부 · 국가기술표준원 · 한국산업기술기획평가원", "split_flag": false, "has_ethics": true, "scope": "제조·산업 분야 AI 융합(AX), 산업인공지능 개발·활용, 산업데이터 플랫폼·품질인증, 자율운항선박 공동 입법 및 인공지능 윤리 국가표준(KS) 제정 권한.", "laws": [{"name": "산업 디지털 전환 및 인공지능 활용 촉진법", "type": "법률", "meta": "lsId=014216 · 개정문·연혁 고정 조회", "url": "https://law.go.kr/LSW/lsRvsDocListP.do?lsId=014216&chrClsCd=010202&lsRvsGubun=all", "fixed": true}, {"name": "인공지능 윤리 국가표준(KS)", "type": "국가표준(KS)", "meta": "2023.6. 제정 · 10개 고려항목(투명성·공정성·무해성·책임성·사생활 보장성·편익성 등)", "url": "", "fixed": false}]}, {"id": 7, "category": "플랫폼·미디어 추천·콘텐츠 오남용", "domain": "오남용 방지", "domains": ["오남용 방지", "안전·신뢰"], "authority": "방송미디어통신위원회 (구 방통위)", "enforcement": "방송미디어통신위원회 · 방송통신심의위원회", "split_flag": false, "has_ethics": true, "scope": "디지털 플랫폼·콘텐츠상 AI 합성영상 피해 예방, 허위조작정보 유통금지, 대화형 서비스(AI 챗봇) 아동 보호 및 AI 기반 미디어 추천 서비스 이용자 보호 기본원칙 제정 권한.", "laws": [{"name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률", "type": "법률", "meta": "현행 법령 원문 (국가법령정보센터)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EB%A7%9D%EC%9D%B4%EC%9A%A9%EC%B4%89%EC%A7%84%EB%B0%8F%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "인공지능 기반 미디어 추천 서비스 이용자 보호 기본원칙", "type": "윤리기준", "meta": "2021.6. 제정 · 3개 핵심원칙(투명성·공정성·책무성), 5개 실행원칙(이용자를 위한 정보공개 등)", "url": "", "fixed": false}]}, {"id": 8, "category": "저작권·학습데이터", "domain": "안전·신뢰", "domains": ["안전·신뢰", "융합(AX)"], "authority": "문화체육관광부", "enforcement": "문화체육관광부 · 한국저작권위원회", "split_flag": false, "has_ethics": false, "scope": "저작물의 AI 학습 이용 기준(TDM 면책·공정이용 등), AI 생성 콘텐츠의 저작권 등록·보호 범위 및 창작자 권리 보호 법령 입안 권한.", "laws": [{"name": "저작권법", "type": "법률", "meta": "현행 법령 원문 (국가법령정보센터)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%80%EC%9E%91%EA%B6%8C%EB%B2%95", "fixed": false}]}, {"id": 9, "category": "디지털 의료제품 인허가", "domain": "안전·신뢰", "domains": ["안전·신뢰", "융합(AX)"], "authority": "식품의약품안전처", "enforcement": "식품의약품안전처 · 디지털의료제품 규제지원센터", "split_flag": false, "has_ethics": false, "scope": "AI 기술이 적용된 디지털의료기기·디지털융합의약품·디지털의료·건강지원기기의 임상, 인허가, 변경관리계획 및 사후 안전관리 규제 기준 제정 권한.", "laws": [{"name": "디지털의료제품법", "type": "법률", "meta": "lsiSeq=259299 · 시점 고정 원문", "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=259299", "fixed": true}]}, {"id": 10, "category": "보건의료 AX·헬스케어", "domain": "융합(AX)", "domains": ["융합(AX)", "안전·신뢰"], "authority": "보건복지부", "enforcement": "보건복지부 · 건강보험심사평가원 · 한국보건산업진흥원", "split_flag": false, "has_ethics": false, "scope": "의료 현장 AI 진료지원·진단보조 활용, 보건의료데이터 가명처리·전송요구권, AI 의료기술 신의료기술평가·건강보험 수가 연계 및 디지털헬스케어법 제정 추진.", "laws": [{"name": "의료법", "type": "법률", "meta": "의료행위·전자의무기록 및 의료 AI 활용 기반", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9D%98%EB%A3%8C%EB%B2%95", "fixed": false}, {"name": "보건의료기술 진흥법", "type": "법률", "meta": "보건의료 AI R&D 및 데이터 활용 지원", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B3%B4%EA%B1%B4%EC%9D%98%EB%A3%8C%EA%B8%B0%EC%88%A0%EC%A7%84%ED%9D%A5%EB%B2%95", "fixed": false}, {"name": "[국회 계류] 디지털헬스케어 진흥 및 보건의료데이터 활용 촉진에 관한 법률안", "type": "제정안(계류)", "meta": "22대 국회 의안정보시스템 조회", "url": "https://likms.assembly.go.kr/bill/main.do", "fixed": false}]}, {"id": 11, "category": "AI 채용·알고리즘 노무관리", "domain": "안전·신뢰", "domains": ["안전·신뢰", "오남용 방지"], "authority": "고용노동부", "enforcement": "고용노동부 · 지방고용노동관서 · 노동위원회", "split_flag": false, "has_ethics": false, "scope": "채용·근로조건 결정 등 고영향 AI 영역 연계. AI 면접·서류심사 공정성 확보, 플랫폼·알고리즘 기반 근태·평가·배차 등 노무관리 규율 및 근로자 권익 보호 입법 권한.", "laws": [{"name": "채용절차의 공정화에 관한 법률", "type": "법률", "meta": "AI 채용 심사·고지 및 공정채용 규율 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B1%84%EC%9A%A9%EC%A0%88%EC%B0%A8%EC%9D%98%EA%B3%B5%EC%A0%95%ED%99%94%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "근로기준법", "type": "법률", "meta": "알고리즘 노무관리·인사평가 및 해고 정당성 판단 기준", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95", "fixed": false}]}, {"id": 12, "category": "자율주행 모빌리티", "domain": "융합(AX)", "domains": ["융합(AX)", "안전·신뢰"], "authority": "국토교통부", "enforcement": "국토교통부 · 한국교통안전공단", "split_flag": false, "has_ethics": false, "scope": "자율주행자동차 시범운행지구 지정, 성능인증·적합성 승인, 자율주행 학습용 영상정보 익명처리·활용 특례 및 자동차 안전기준 제정 권한.", "laws": [{"name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률", "type": "법률", "meta": "현행 법령 원문 (국가법령정보센터)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%83%81%EC%9A%A9%ED%99%94%20%EC%B4%89%EC%A7%84%20%EB%B0%8F%20%EC%A7%80%EC%9B%90%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "자율주행자동차 상용화 촉진 및 지원에 관한 법률 시행령", "type": "대통령령", "meta": "현행 시행령 원문", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EC%9C%A8%EC%A3%BC%ED%96%89%EC%9E%90%EB%8F%99%EC%B0%A8%EC%83%81%EC%9A%A9%ED%99%94%EC%B4%89%EC%A7%84%EB%B0%8F%EC%A7%80%EC%9B%90%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0%EC%8B%9C%ED%96%89%EB%A0%B9", "fixed": false}]}, {"id": 13, "category": "자율운항선박·해양 AX", "domain": "융합(AX)", "domains": ["융합(AX)", "안전·신뢰"], "authority": "해양수산부 · 산업통상부 (공동)", "enforcement": "해양수산부 · 선박해양플랜트연구소", "split_flag": true, "has_ethics": false, "scope": "자율운항선박 운항해역 지정, 안전성 평가, 실증 규제특례 및 지능형 해상교통서비스 고도화 입법 권한(해수부·산업부 공동 소관).", "laws": [{"name": "자율운항선박 개발 및 상용화 촉진에 관한 법률", "type": "법률", "meta": "lsiSeq=281889 · 시점 고정 원문", "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281889", "fixed": true}]}, {"id": 14, "category": "농업 AX·스마트농업", "domain": "융합(AX)", "domains": ["융합(AX)", "발전"], "authority": "농림축산식품부", "enforcement": "농림축산식품부 · 농촌진흥청 · 농림수산식품교육문화정보원", "split_flag": false, "has_ethics": false, "scope": "농업 AX 전환, 스마트농업 육성지구 지정, 농업데이터 수집·표준화 및 AI 기반 생육 예측·자율농기계 실증·보급 지원 입법 권한.", "laws": [{"name": "스마트농업 육성 및 지원에 관한 법률", "type": "법률", "meta": "현행 법령 원문 (국가법령정보센터)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%86%8D%EC%97%85%EC%9C%A1%EC%84%B1%EB%B0%8F%EC%A7%80%EC%9B%90%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}]}, {"id": 15, "category": "에너지·수도 고영향 AI 및 전력망", "domain": "발전", "domains": ["발전", "안전·신뢰"], "authority": "기후에너지환경부", "enforcement": "기후에너지환경부 · 한국전력공사 · 한국수자원공사", "split_flag": false, "has_ethics": false, "scope": "AI 기본법상 에너지·먹는물(수도) 생산·공급 고영향 AI 안전관리 및 대규모 AI 데이터센터 전력계통영향평가·분산에너지·국가기간 전력망 확충 입법 권한.", "laws": [{"name": "분산에너지 활성화 특별법", "type": "법률", "meta": "AI 데이터센터 전력계통영향평가 및 특화지역", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%84%EC%82%B0%EC%97%90%EB%84%88%EC%A7%80%ED%99%9C%EC%84%B1%ED%99%94%ED%8A%B9%EB%B3%84%EB%B2%95", "fixed": false}, {"name": "국가기간 전력망 확충 특별법", "type": "법률", "meta": "AI·반도체 인프라 전력 공급망 확충", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EA%B0%80%EA%B8%B0%EA%B0%84%EC%A0%84%EB%A0%A5%EB%A7%9D%ED%99%95%EC%B6%A9%ED%8A%B9%EB%B3%84%EB%B2%95", "fixed": false}, {"name": "전기사업법", "type": "법률", "meta": "전력 공급·계통 운영 및 에너지 고영향 AI 연계", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EA%B8%B0%EC%82%AC%EC%97%85%EB%B2%95", "fixed": false}, {"name": "수도법", "type": "법률", "meta": "먹는물 생산·공급 공정 고영향 AI 안전관리 연계", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%88%98%EB%8F%84%EB%B2%95", "fixed": false}]}, {"id": 16, "category": "금융 AI·신용평가·가이드라인", "domain": "안전·신뢰", "domains": ["안전·신뢰", "융합(AX)"], "authority": "금융위원회", "enforcement": "금융위원회 · 금융감독원 · 금융보안원", "split_flag": false, "has_ethics": true, "scope": "금융권 AI 기반 개인·기업신용평점 산정, 자동화 평가 설명요구권·이의제기권, 금융 AI 보안·거버넌스 및 금융분야 인공지능 가이드라인 운영 권한.", "laws": [{"name": "신용정보의 이용 및 보호에 관한 법률", "type": "법률", "meta": "제36조의2(자동화평가 결과에 대한 설명 요구 등)", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%8B%A0%EC%9A%A9%EC%A0%95%EB%B3%B4%EC%9D%98%20%EC%9D%B4%EC%9A%A9%20%EB%B0%8F%20%EB%B3%B4%ED%98%B8%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "금융분야 인공지능 가이드라인", "type": "가이드라인", "meta": "2021.7. 제정 · 4개 핵심가치(금융산업의 책임성, AI 학습용 데이터의 정확성·안전성 확보 등)", "url": "", "fixed": false}]}, {"id": 17, "category": "알고리즘 공정거래·소비자보호", "domain": "오남용 방지", "domains": ["오남용 방지", "안전·신뢰"], "authority": "공정거래위원회", "enforcement": "공정거래위원회 · 한국소비자원", "split_flag": false, "has_ethics": false, "scope": "전자상거래상 AI·알고리즘을 이용한 기만적 유인(다크패턴), 허위·과장 후기·정보 제공, 알고리즘 담합·자사우대 등 불공정 행위 규율.", "laws": [{"name": "전자상거래 등에서의 소비자보호에 관한 법률", "type": "법률", "meta": "다크패턴 및 알고리즘 기반 소비자 기만 규율", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "독점규제 및 공정거래에 관한 법률", "type": "법률", "meta": "알고리즘 담합·시장지배적 지위 남용 규율", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8F%85%EC%A0%90%EA%B7%9C%EC%A0%9C%EB%B0%8F%EA%B3%B5%EC%A0%95%EA%B1%B0%EB%9E%98%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}]}, {"id": 18, "category": "딥페이크 형사처벌·공공 AI 국가배상", "domain": "오남용 방지", "domains": ["오남용 방지", "안전·신뢰"], "authority": "법무부", "enforcement": "검찰청 · 경찰청 · 국가배상심의회", "split_flag": true, "has_ethics": false, "scope": "AI 딥페이크 허위영상물·성착취물 형사처벌 특례 입법 소관(수사·기소는 검·경 집행) 및 공무원의 위법한 공공 AI 활용으로 인한 손해배상 책임(국가배상법 제2조제1항) 소관.", "laws": [{"name": "성폭력범죄의 처벌 등에 관한 특례법", "type": "법률", "meta": "제14조의2(허위영상물 등의 반포등) 처벌 규정", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%84%B1%ED%8F%AD%EB%A0%A5%EB%B2%94%EC%A3%84%EC%9D%98%EC%B2%98%EB%B2%8C%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%ED%8A%B9%EB%A1%80%EB%B2%95", "fixed": false}, {"name": "국가배상법", "type": "법률", "meta": "제2조제1항 · 공공 AI 활용 과정의 고의·과실 위법행위 국가배상 책임 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EA%B0%80%EB%B0%B0%EC%83%81%EB%B2%95", "fixed": false}]}, {"id": 19, "category": "딥페이크 피해자 보호·삭제지원", "domain": "오남용 방지", "domains": ["오남용 방지"], "authority": "성평등가족부 (구 여성가족부)", "enforcement": "성평등가족부 · 한국여성인권진흥원(디지털성범죄피해자지원센터)", "split_flag": false, "has_ethics": false, "scope": "AI 딥페이크 불법합성물 피해자 보호, 불법촬영물·허위영상물 삭제 지원, 국가·지자체 피해자지원센터 설치·운영 및 구상권 행사 법령 소관.", "laws": [{"name": "성폭력방지 및 피해자보호 등에 관한 법률", "type": "법률", "meta": "딥페이크 불법합성물 삭제 지원 및 피해자 보호", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%84%B1%ED%8F%AD%EB%A0%A5%EB%B0%A9%EC%A7%80%EB%B0%8F%ED%94%BC%ED%95%B4%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}, {"name": "성폭력방지 및 피해자보호 등에 관한 법률 시행령", "type": "대통령령", "meta": "삭제 지원 절차 및 센터 운영 기준", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%84%B1%ED%8F%AD%EB%A0%A5%EB%B0%A9%EC%A7%80%EB%B0%8F%ED%94%BC%ED%95%B4%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0%EC%8B%9C%ED%96%89%EB%A0%B9", "fixed": false}]}, {"id": 20, "category": "국가 사이버안보·공공 AI 보안", "domain": "안전·신뢰", "domains": ["안전·신뢰", "오남용 방지"], "authority": "국가정보원", "enforcement": "국가정보원(국가사이버안보센터) · 각급 국가·공공기관", "split_flag": false, "has_ethics": false, "scope": "국가 사이버안보 총괄, 공공부문 AI 도입 시 보안성 검토, 국가망보안체계(N2SF) 및 생성형 AI 활용 보안 가이드라인·규정 제정 권한.", "laws": [{"name": "국가정보원법", "type": "법률", "meta": "사이버안보 및 국가안보 관련 직무 권한 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EA%B0%80%EC%A0%95%EB%B3%B4%EC%9B%90%EB%B2%95", "fixed": false}, {"name": "사이버안보 업무규정", "type": "대통령령", "meta": "공공부문 정보통신망·AI 보안 관리 규정", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%82%AC%EC%9D%B4%EB%B2%84%EC%95%88%EB%B3%B4%EC%97%85%EB%AC%B4%EA%B7%9C%EC%A0%95", "fixed": false}]}, {"id": 21, "category": "AI 발명·특허·데이터 부정사용", "domain": "발전", "domains": ["발전", "안전·신뢰"], "authority": "지식재산처 (구 특허청)", "enforcement": "지식재산처 · 특허심판원", "split_flag": false, "has_ethics": false, "scope": "AI 관련 발명 특허 적격성·발명자성(자연인 요건) 심사기준, AI 학습데이터 부정 취득·사용 금지 및 퍼블리시티권(초상·음성 무단 도용) 규율 권한.", "laws": [{"name": "특허법", "type": "법률", "meta": "AI 관련 발명 보호 및 특허 심사 기준 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%8A%B9%ED%97%88%EB%B2%95", "fixed": false}, {"name": "부정경쟁방지 및 영업비밀보호에 관한 법률", "type": "법률", "meta": "데이터 부정사용(제2조 제1호 카목) 및 퍼블리시티권 보호", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EC%A0%95%EA%B2%BD%EC%9F%81%EB%B0%A9%EC%A7%80%EB%B0%8F%EC%98%81%EC%97%85%EB%B9%84%EB%B0%80%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}]}, {"id": 22, "category": "AI 세제·국가전략기술 지원", "domain": "발전", "domains": ["발전"], "authority": "재정경제부", "enforcement": "국세청", "split_flag": true, "has_ethics": false, "scope": "세법 입법 소관(재정경제부)과 과세·공제 집행(국세청) 분리 구조. AI 국가전략기술·신성장원천기술 R&D 및 AI 데이터센터 시설투자 세액공제 입법 권한.", "laws": [{"name": "조세특례제한법", "type": "법률", "meta": "AI R&D 및 데이터센터 시설투자 세액공제 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95", "fixed": false}]}, {"id": 23, "category": "AI 공공조달 우선 구매", "domain": "발전", "domains": ["발전", "융합(AX)"], "authority": "재정경제부", "enforcement": "조달청 · 각 공공 수요기관", "split_flag": true, "has_ethics": false, "scope": "조달 법령 소관(재정경제부)과 공공구매·혁신제품 지정 집행(조달청) 분리 구조. AI 기본법 제16조 제3항(2026.1.20. 신설) 연계 공공조달 우선 고려·시범구매 운영.", "laws": [{"name": "조달사업에 관한 법률", "type": "법률", "meta": "AI 혁신제품 지정·수의계약 및 공공 우선 구매 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A1%B0%EB%8B%AC%EC%82%AC%EC%97%85%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0", "fixed": false}]}, {"id": 24, "category": "교육 AX·교육분야 AI 윤리원칙", "domain": "융합(AX)", "domains": ["융합(AX)", "안전·신뢰"], "authority": "교육부", "enforcement": "교육부 · 시·도교육청 · 한국교육학술정보원(KERIS)", "split_flag": false, "has_ethics": true, "scope": "초·중등·고등교육 AI 교육과정, AI 디지털교과서 법적 지위·검정 기준, 대학 AI 인재 양성 및 교육분야 인공지능 윤리원칙 제정 권한.", "laws": [{"name": "초·중등교육법", "type": "법률", "meta": "교과용도서·교육자료 및 AI 교육과정 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B4%88%C2%B7%EC%A4%91%EB%93%B1%EA%B5%90%EC%9C%A1%EB%B2%95", "fixed": false}, {"name": "디지털 기반의 원격교육 활성화 기본법", "type": "법률", "meta": "디지털·AI 학습플랫폼 운영 및 데이터 보호", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%94%94%EC%A7%80%ED%84%B8%EA%B8%B0%EB%B0%98%EC%9D%98%EC%9B%90%EA%B2%A9%EA%B5%90%EC%9C%A1%ED%99%9C%EC%84%B1%ED%99%94%EA%B8%B0%EB%B3%B8%EB%B2%95", "fixed": false}, {"name": "교육분야 인공지능 윤리원칙", "type": "윤리기준", "meta": "2022.8. 제정 · 대원칙(사람의 성장을 지원하는 AI), 10개 세부원칙(인간성장의 잠재성 등)", "url": "", "fixed": false}]}, {"id": 25, "category": "국방·안보 AI 특례", "domain": "융합(AX)", "domains": ["융합(AX)", "안전·신뢰"], "authority": "국방부", "enforcement": "국방부 · 방위사업청 · 국방AI센터", "split_flag": false, "has_ethics": false, "scope": "AI 기본법 적용 제외(국방·국가안보 목적)에 대응하는 별도 국방 AI 거버넌스·무기체계 AI 실증·전력화 및 군사보안 특례 입법 추진 영역.", "laws": [{"name": "국방과학기술혁신 촉진법", "type": "법률", "meta": "국방 AI 핵심기술 연구개발 및 실증 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%B0%A9%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%ED%98%81%EC%8B%A0%EC%B4%89%EC%A7%84%EB%B2%95", "fixed": false}]}, {"id": 26, "category": "중소기업 AX·AI 스타트업", "domain": "발전", "domains": ["발전", "융합(AX)"], "authority": "중소벤처기업부", "enforcement": "중소벤처기업부 · 중소벤처기업진흥공단 · 창업진흥원", "split_flag": false, "has_ethics": false, "scope": "중소·벤처기업 AI 도입·AX 전환 지원, AI 스타트업 규제자유특구 실증 특례 및 기술혁신·사업화 지원 법령 입안 권한.", "laws": [{"name": "중소기업 기술혁신 촉진법", "type": "법률", "meta": "중소기업 AI 기술개발 및 AX 전환 지원", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EA%B8%B0%EC%88%A0%ED%98%81%EC%8B%A0%EC%B4%89%EC%A7%84%EB%B2%95", "fixed": false}, {"name": "규제자유특구 및 지역특화발전특구에 관한 규제특례법", "type": "법률", "meta": "지역 기반 AI 실증특례·임시허가 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%9C%EC%A0%9C%EC%9E%90%EC%9C%A0%ED%8A%B9%EA%B5%AC%EB%B0%8F%EC%A7%80%EC%97%AD%ED%8A%B9%ED%99%94%EB%B0%9C%EC%A0%84%ED%8A%B9%EA%B5%AC%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%A0%9C%ED%8A%B9%EB%A1%80%EB%B2%95", "fixed": false}]}, {"id": 27, "category": "AI 인권 보호·차별 방지 권고", "domain": "안전·신뢰", "domains": ["안전·신뢰", "오남용 방지"], "authority": "국가인권위원회", "enforcement": "국가인권위원회 (독립기구 · 정책권고·조사)", "split_flag": false, "has_ethics": true, "scope": "독립 국가인권기구로서 AI 개발·활용 과정의 기본권 침해·알고리즘 차별 예방을 위한 법령·제도 개선 권고 및 인권 가이드라인 제정 권한.", "laws": [{"name": "국가인권위원회법", "type": "법률", "meta": "인권 보호·향상을 위한 법령·제도·정책 개선 권고 및 조사 권한 근거", "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EA%B0%80%EC%9D%B8%EA%B6%8C%EC%9C%84%EC%9B%90%ED%9A%8C%EB%B2%95", "fixed": false}, {"name": "인공지능 개발과 활용에 관한 인권 가이드라인", "type": "가이드라인", "meta": "2022.5. 제정 · 6개 주요내용(인간의 존엄성 및 개인의 자율성과 다양성 보장 등)", "url": "", "fixed": false}]}];
+const BASIC_ACT = [{"law": "AI 기본법", "article": "제16조", "title": "인공지능기술 도입·활용 시책 등", "revision": "2026.1.20. 개정(법률 제21311호)으로 제3항 신설 — 국가기관등이 제품·서비스를 구매하거나 용역을 발주할 때 AI 제품·서비스를 우선 고려할 수 있는 공공조달 근거 명시.", "decree": "AI 기본법 시행령(lsiSeq=288781) 공공 도입·확인 절차 및 조달사업법 연계", "checkpoint": "공공기관 제안·조달 시 'AI 제품·서비스 확인' 및 혁신제품 우선구매 연계 가능"}, {"law": "AI 기본법", "article": "제27조", "title": "인공지능 윤리원칙", "revision": "국가 차원의 인공지능 윤리원칙 제정·보급 근거. 과기정통부 「국가 인공지능 윤리원칙('26.8. 전면개정)」 및 행안부 「공공부문 인공지능 윤리기준('26.10.)」의 상위 법적 토대.", "decree": "인공지능데이터행정법 제31조가 제27조 윤리원칙을 반영해 공공기관 윤리기준 제정을 의무화", "checkpoint": "공공·민간 자체 AI 윤리헌장·내부규정 수립 시 제27조 및 국가 윤리원칙(3대 가치·7대 원칙) 정합성 확인"}, {"law": "AI 기본법", "article": "제31조", "title": "인공지능 투명성 확보 의무", "revision": "고영향 AI 또는 생성형 AI 기반 제품·서비스 제공 시 이용자 사전 고지 의무, 생성형 AI 결과물 표시(워터마크·메타데이터 등) 의무, 실제와 구분 어려운 딥페이크 명확 고지.", "decree": "시행령상 고지 방법(UI·약관·음성·기계판독 표시 등) 및 예외(내부 업무용 등) 구체화", "checkpoint": "B2C AI 서비스·생성형 콘텐츠 UI에 사전 고지 문구 및 결과물 표시 체계 구축"}, {"law": "AI 기본법", "article": "제32조", "title": "인공지능 안전성 확보 의무", "revision": "학습 누적 연산량 등 대통령령 기준 이상 AI 시스템 제공 사업자의 수명주기 위험 식별·평가·완화 조치, 안전사고 모니터링·대응 체계 구축 및 과기정통부 장관 결과 제출 의무.", "decree": "시행령상 대상 AI 기준(누적 연산량·최첨단 기술·위험 영향 기준) 및 이행 결과 제출 절차 규정", "checkpoint": "초거대 파운데이션 모델 개발·제공 사업자 해당 여부 판단 및 안전성 평가 문서화"}, {"law": "AI 기본법", "article": "제33조", "title": "고영향 인공지능의 확인", "revision": "AI 사업자가 제품·서비스 제공 전 고영향 AI 해당 여부를 자체 사전 검토하고, 필요 시 과기정통부 장관에게 공식 확인을 요청할 수 있는 절차 규정.", "decree": "시행령상 고영향 AI 확인 신청 서식·전문위원회 검토·처리 기한(원칙 30일 등) 구체화", "checkpoint": "에너지·수도·의료·채용·대출·공공의사결정 등 적용 시 출시 전 사전 검토 필수"}, {"law": "AI 기본법", "article": "제34조", "title": "고영향 인공지능과 관련한 사업자의 책무", "revision": "고영향 AI 제공 사업자의 ① 위험관리방안 수립·운영 ② 최종 결과 도출 주요 기준 설명방안 ③ 이용자 보호방안 ④ 사람의 관리·감독 ⑤ 관련 문서 작성·보관 의무.", "decree": "시행령상 위험관리·설명·문서보관의 세부 이행 조치 및 타 개별법상 동등 조치 이행 시 갈음 규정", "checkpoint": "내부 AI 거버넌스·내부감사 체크리스트에 5대 책무 증빙 관리 항목 내재화"}, {"law": "AI 기본법", "article": "제35조", "title": "고영향 인공지능 영향평가", "revision": "2026.1.20. 개정(법률 제21311호)으로 '인공지능취약계층 특성' 반영 규정 신설. 고영향 AI 사업자의 사전 기본권 영향평가 노력 의무 및 국가기관등의 영향평가 실시 제품 우선 고려.", "decree": "시행령상 영향평가 포함 항목(영향 대상자·취약계층·기본권 유형·위험 완화 방안) 및 기준 고시 연계", "checkpoint": "공공·B2G AI 도입 시 기본권·취약계층 영향평가 보고서 사전 구비로 가점·우선고려 확보"}, {"law": "인공지능데이터행정법", "article": "제2조제5호 · 제31조", "title": "공공기관 적용범위 및 인공지능 활용 윤리기준 (행안부)", "revision": "2026.8.28. 개정 시행. 행정안전부장관이 공정성·투명성·책임성·안전성 및 AI 기본법 제27조 윤리원칙을 반영하여 공공기관(중앙·지자체·공공기관·지방공사·공단) 적용 윤리기준을 제정·공표하도록 의무화.", "decree": "2026.10. 「공공부문 인공지능 윤리기준」(6대 기준 · 3단계 · 68개 자율점검항목) 공표로 구체화", "checkpoint": "공공기관 AI 도입·운영·경영평가 대응 시 행안부 68개 자율점검표(1~3단계) 이행 및 환류 증빙 필수"}];
+const ETHICS_TIMELINE = [{"date": "2020.12", "year": "2020", "ministry": "과학기술정보통신부", "title": "사람이 중심이 되는 인공지능 윤리기준", "kind": "윤리기준", "details": "3대 원칙(인간 존엄성, 사회 공공선, 기술 합목적성) 및 10대 요건(인권보장, 프라이버시 보호, 다양성 존중, 침해금지, 공공성, 연대성, 데이터 관리, 책임성, 안전성, 투명성) 제시.", "highlight": false}, {"date": "2021.05", "year": "2021", "ministry": "개인정보 보호위원회", "title": "AI 관련 개인정보보호 6대 원칙", "kind": "윤리기준", "details": "6대 원칙(적법성, 안전성, 투명성, 참여성, 책임성, 공정성) 기반 AI 개발·서비스 전 과정의 개인정보 자율보호 기준 제시.", "highlight": false}, {"date": "2021.06", "year": "2021", "ministry": "방송미디어통신위원회 (구 방통위)", "title": "인공지능 기반 미디어 추천 서비스 이용자 보호 기본원칙", "kind": "윤리기준", "details": "3개 핵심원칙(투명성, 공정성, 책무성)과 5개 실행원칙(이용자를 위한 정보공개 등)으로 알고리즘 추천 서비스의 이용자 권익 보호.", "highlight": false}, {"date": "2021.07", "year": "2021", "ministry": "금융위원회", "title": "금융분야 인공지능 가이드라인", "kind": "가이드라인", "details": "4개 핵심가치(금융산업의 책임성, AI 학습용 데이터의 정확성·안전성 확보 등) 중심의 금융권 AI 내부통제·위험관리 지침.", "highlight": false}, {"date": "2022.05", "year": "2022", "ministry": "국가인권위원회", "title": "인공지능 개발과 활용에 관한 인권 가이드라인", "kind": "가이드라인", "details": "6개 주요내용(인간의 존엄성 및 개인의 자율성과 다양성 보장, 투명성·설명 의무, 자기결정권, 차별금지, 인권영향평가, 위험관리 등) 권고.", "highlight": false}, {"date": "2022.08", "year": "2022", "ministry": "교육부", "title": "교육분야 인공지능 윤리원칙", "kind": "윤리기준", "details": "대원칙(사람의 성장을 지원하는 인공지능) 및 10개 세부원칙(인간성장의 잠재성 보장 등) 수립.", "highlight": false}, {"date": "2023.06", "year": "2023", "ministry": "산업통상부 (구 산자부)", "title": "인공지능 윤리 국가표준(KS)", "kind": "국가표준(KS)", "details": "10개 고려항목(투명성, 공정성, 무해성, 책임성, 사생활 보장성, 편익성 등)을 국가표준(KS) 체계로 정립.", "highlight": true}, {"date": "2025.02", "year": "2025", "ministry": "과학기술정보통신부", "title": "2025 인공지능 윤리기준 실천을 위한 자율점검표(안)", "kind": "점검표", "details": "기존 AI 윤리기준을 현장에서 자율 점검·이행할 수 있도록 실천 항목으로 구체화한 점검표(안) 배포.", "highlight": true}, {"date": "2026.07", "year": "2026", "ministry": "개인정보 보호위원회", "title": "공공AX 프라이버시 보호 안내서", "kind": "안내서", "details": "공공부문 AX 전환 및 생성형 AI·공공데이터 연계 과정에서의 개인정보·프라이버시 침해 예방 실무 안내서.", "highlight": true}, {"date": "2026.08", "year": "2026", "ministry": "과학기술정보통신부", "title": "국가 인공지능 윤리원칙 (전면 개정)", "kind": "윤리기준", "details": "AI 기본법 제27조 연계 전면 개정. 3대 가치(인간 존엄성, 사회 공공선, 인류의 지속가능성) 및 7대 원칙(인간중심성 등)으로 재정립.", "highlight": true}, {"date": "2026.10", "year": "2026", "ministry": "행정안전부 (공공인공지능혁신과)", "title": "공공부문 인공지능 윤리기준", "kind": "윤리기준", "details": "인공지능데이터행정법 제31조('26.8.28. 시행) 법정 위임 공표. 중앙·지자체·공공기관 대상 3대 관점·6대 윤리기준·3단계 68개 자율점검항목 체계 확립.", "highlight": true}];
+const GLOBAL_REFS = [{"region": "일본 (총무성)", "date": "2018.07", "name": "AI 활용원칙", "note": "행안부와 유사한 공공·행정 소관 부처의 AI 윤리 과제 선제 검토"}, {"region": "EU", "date": "2019.04", "name": "신뢰할 수 있는 AI 윤리 가이드라인", "note": "인간 감독, 기술적 견고성, 프라이버시, 투명성, 다양성·공정성 등 제시"}, {"region": "OECD", "date": "2019.05", "name": "OECD AI 원칙", "note": "포용적 성장, 인간중심 가치·공정성, 투명성·설명가능성, 견고성·안전성, 책임성"}, {"region": "영국", "date": "2019.06 / 2025.02", "name": "공공부문 AI 활용 가이드라인 & AI Playbook", "note": "공공부문 특화 AI 안전·윤리 도입 실무 플레이북('25.2. 최신화)"}, {"region": "UNESCO", "date": "2021.11", "name": "AI 윤리 권고", "note": "국제 인권 기반 AI 윤리 규범 및 영향평가 권고"}, {"region": "미국", "date": "2023.10", "name": "안전하고 신뢰할 수 있는 AI 행정명령", "note": "연방정부 AI 활용 안전기준 및 위험관리 체계"}, {"region": "국제표준 (ISO/IEC)", "date": "현행 국제표준", "name": "ISO/IEC 42001 (AI 경영시스템)", "note": "행안부 공공부문 AI 윤리기준 수립 시 국민 관련 핵심요소 반영"}];
+const SIX_STANDARDS = [{"no": "①", "perspective": "국민 관점", "name": "공공성", "en": "Public Interest", "count": "8개 항목", "summary": "공공 AI를 공공의 이익과 국민 삶의 질 향상을 위해 제공한다.", "principles": ["AI 도입·활용이 민주주의를 강화하고 사회적 가치를 창출하도록 정책 수립·집행", "국민 삶의 질을 높이는 방향으로 지속적 발전 추구", "국민과 정부 간 소통 강화 및 행정 신뢰 제고"], "laws": "전자정부법 제3조(국민 편익 우선 고려) · 행정절차법 제52조제1항(국민 의견 적극 청취·반영)", "example": "AI 기반 도시계획 수립 시스템 도입 시 온라인 참여 플랫폼으로 국민 의견을 수렴·분석해 초안을 마련하고 최종 결정은 공청회로 확정."}, {"no": "②", "perspective": "국민 관점", "name": "형평성", "en": "Equity", "count": "12개 항목", "summary": "공공 AI를 모든 국민에게 공정하고 차별 없이 제공한다.", "principles": ["사회적 약자와 소외계층을 포함한 모두에게 혜택 제공", "사회 구성원의 다양성 보장 및 사회적 차별 방지", "사회적 약자·디지털 소외계층의 접근성과 사용 편의성 보장"], "laws": "지능정보화 기본법 제3조제4항(공정한 기회) · 전자정부법 제19조(접근·활용 어려움 해소)", "example": "청년 일자리 지원 대상 AI 선정 과정에서 지역·학력 편향 가능성을 발견해 학습데이터를 재점검하고 공정 평가 기준으로 개선."}, {"no": "③", "perspective": "행정 관점", "name": "투명성", "en": "Transparency", "count": "13개 문항 (원문표기 12)", "summary": "공공 AI의 도입과 활용에 대한 과정을 투명하게 공개한다.", "principles": ["AI 도입 여부와 활용 과정을 모든 국민에게 투명하게 공개", "학습 데이터 개요와 결과물 작동 방식을 알기 쉽게 공개", "AI 서비스 결과에 대한 국민 의견을 반영하여 개선"], "laws": "공공기관의 정보공개에 관한 법률 제3조·제6조제1항(적극 공개) · 행정절차법 제5조제1항(행정작용의 구체성·명확성)", "example": "복지 수급 대상자 AI 선정 시스템에 결과 이유 설명 요청 기능을 함께 제공하고 판단 기준·주요 데이터 안내 및 이의신청 절차 고지."}, {"no": "④", "perspective": "행정 관점", "name": "책임성", "en": "Accountability", "count": "12개 항목", "summary": "공공 AI에 대한 책임 주체를 명확히 정하고, 제도적 기준에 따라 활용한다.", "principles": ["기획부터 제공까지 전 과정의 단계별 책임 주체 명확히 지정", "인간의 검토와 개입이 가능한 인적 감독 체계 및 사후관리 체계 마련", "관련 법령·규정 준수 관리 및 사회적 책임 이행"], "laws": "지능정보화 기본법 제4조제3항(안전성·신뢰성·공정성) · 국가배상법 제2조제1항(공무원 위법행위 국가배상)", "example": "AI 활용 인허가 업무 오류 발생 후 최종 결정은 담당 공무원이 검토하도록 절차를 강화하고 신속 재심사·피해구제 제도 마련."}, {"no": "⑤", "perspective": "기술 관점", "name": "안전성", "en": "Safety", "count": "15개 항목", "summary": "공공 AI가 국민에게 피해를 주지 않도록 안전한 방식으로 운영한다.", "principles": ["기술적·조직적 차원에서 AI 시스템 안전성 확보 운영", "해킹 및 데이터 유출 등 외부 공격 대응 방안 마련", "오류·오작동 예방 조치 및 재발 방지 안전대책 적용"], "laws": "지능정보화 기본법 제4조제3항(안전성·신뢰성·공정성 확보 노력)", "example": "AI 재난 예보 시스템 장애로 태풍 경보가 지연된 사례를 계기로 백업 알고리즘·수동 전환 체계 및 정기 시스템 점검 체계 구축."}, {"no": "⑥", "perspective": "기술 관점", "name": "프라이버시 보호", "en": "Privacy", "count": "8개 항목", "summary": "공공 AI가 개인정보와 사생활 등을 침해하지 않도록 보호장치를 마련한다.", "principles": ["개인정보 안전 저장·처리 및 무단 접근·유출 방지 조치 마련", "설계·학습 과정에서 사생활 보호를 위한 관리적·기술적 조치 적용", "사용자의 개인정보 열람·정정 등 권리 행사 보장"], "laws": "개인정보 보호법 제5조제1항(사생활 보호 시책 강구 및 보호지침 준수)", "example": "교통 흐름 분석용 영상 데이터 처리 시 자동 익명화 기술을 적용하고 분석 결과를 통계 형태로만 제공."}];
+const CHECKLIST = [{"id": 1, "major": "공공성", "mid": "공익 및 사회적 가치", "minor": "공익 증진", "q": "AI 서비스를 공익을 증진하는 방향으로 운영하고 있는가?", "min_stage": 1}, {"id": 2, "major": "공공성", "mid": "공익 및 사회적 가치", "minor": "공공 서비스 기여", "q": "AI 서비스가 공공 서비스의 효과성을 높이는 데 기여하고 있는가?", "min_stage": 1}, {"id": 3, "major": "공공성", "mid": "공익 및 사회적 가치", "minor": "공공 가치 추구", "q": "AI 서비스가 사회적 가치 창출에 기여하고 있는가?", "min_stage": 3}, {"id": 4, "major": "공공성", "mid": "공익 및 사회적 가치", "minor": "삶의 질 향상", "q": "AI 서비스가 국민 삶의 질을 향상시키는 데 기여하고 있는가?", "min_stage": 3}, {"id": 5, "major": "공공성", "mid": "국민 소통과 참여", "minor": "소통체계 구축", "q": "AI 서비스에 대하여 다양한 사용자 계층의 의견 수렴과 국민 신뢰 제고를 위한 소통 체계가 마련되어 있는가?", "min_stage": 1}, {"id": 6, "major": "공공성", "mid": "국민 소통과 참여", "minor": "국민 참여", "q": "AI 서비스의 도입에 따른 효과에 대해 일반 국민을 비롯한 주요 이해관계자들이 참여하고 논의할 수 있는 공식적이고 공개된 창구가 마련되어 있는가?", "min_stage": 3}, {"id": 7, "major": "공공성", "mid": "신뢰 구축", "minor": "지속적 평가", "q": "AI 서비스가 사회에 미치는 영향과 공익 기여도에 대해 정기적으로 모니터링하고 평가하고 있는가?", "min_stage": 2}, {"id": 8, "major": "공공성", "mid": "신뢰 구축", "minor": "정책 반영", "q": "AI 서비스의 운영 방향이 국가 정책 및 사회적 요구를 적절히 반영하고 있는가?", "min_stage": 2}, {"id": 9, "major": "형평성", "mid": "공정한 혜택과 차별 금지", "minor": "공정한 혜택", "q": "AI 서비스가 모든 사용자에게 공정한 혜택을 제공하도록 설계되어 있는가?", "min_stage": 1}, {"id": 10, "major": "형평성", "mid": "공정한 혜택과 차별 금지", "minor": "사회적 격차 감소", "q": "AI 서비스를 통해 사회적 격차를 감소시키기 위한 노력이 이루어지고 있는가?", "min_stage": 3}, {"id": 11, "major": "형평성", "mid": "공정한 혜택과 차별 금지", "minor": "편향성 점검", "q": "AI 알고리즘과 데이터의 편향성을 정기적으로 점검하고 점검 결과에 따라 수정·보완하는 절차가 마련되어 있는가?", "min_stage": 1}, {"id": 12, "major": "형평성", "mid": "다양성과 포용성 보장", "minor": "포용성 보장", "q": "AI 서비스 개발·운영 과정에서 사회적 약자와 소외계층의 요구를 반영하고 있는가?", "min_stage": 2}, {"id": 13, "major": "형평성", "mid": "다양성과 포용성 보장", "minor": "서비스 디자인", "q": "AI 서비스에 문화적, 언어적 다양성을 고려한 디자인을 적용하고 있는가?", "min_stage": 1}, {"id": 14, "major": "형평성", "mid": "다양성과 포용성 보장", "minor": "지속적인 모니터링", "q": "AI 서비스에서 소외계층이 배제되지 않도록 지속적인 모니터링을 실시하고 있는가?", "min_stage": 2}, {"id": 15, "major": "형평성", "mid": "다양성과 포용성 보장", "minor": "다양성 반영", "q": "AI 서비스에 대한 다양한 계층과 지역의 의견을 균형 있게 반영하고 있는가?", "min_stage": 2}, {"id": 16, "major": "형평성", "mid": "사회적 약자와 디지털 소외계층 보호", "minor": "접근성", "q": "AI 서비스에 고령자, 장애인, 이주민 등 사회적 약자가 편리하게 접근할 수 있는가?", "min_stage": 1}, {"id": 17, "major": "형평성", "mid": "사회적 약자와 디지털 소외계층 보호", "minor": "편의성", "q": "AI 서비스 제공 시 연령과 학력 등에 관계없이 국민 누구나 이해할 수 있는 쉬운 용어를 사용하고 있는가?", "min_stage": 1}, {"id": 18, "major": "형평성", "mid": "사회적 약자와 디지털 소외계층 보호", "minor": "편의성", "q": "AI 서비스를 모든 국민이 어떤 환경에서든 편리하게 이용할 수 있도록 다양한 채널을 제공하고 있는가?", "min_stage": 1}, {"id": 19, "major": "형평성", "mid": "사회적 약자와 디지털 소외계층 보호", "minor": "편의성", "q": "AI 서비스의 사용자 환경이 직관적이고 단순하게 설계되어 모든 사용자가 복잡한 조작 없이 사용할 수 있는가?", "min_stage": 1}, {"id": 20, "major": "형평성", "mid": "사회적 약자와 디지털 소외계층 보호", "minor": "디지털 격차 해소", "q": "AI 서비스의 접근성 및 디지털 취약계층의 활용 능력 향상을 위하여 교육, 기기 지원, 정보 제공 등을 하고 있는가?", "min_stage": 1}, {"id": 21, "major": "투명성", "mid": "정보공개", "minor": "도입 목적 공개", "q": "AI 시스템 도입 목적과 필요성, 담당 기관 등에 대해 설명(공개)하고 있는가?", "min_stage": 2}, {"id": 22, "major": "투명성", "mid": "정보공개", "minor": "AI 적용 여부 공개", "q": "AI가 적용되는 행정 서비스의 영역과 범위를 이용자에게 공지하고 있는가?", "min_stage": 1}, {"id": 23, "major": "투명성", "mid": "정보공개", "minor": "평가 결과의 공개", "q": "AI 서비스에 대한 평가 결과를 정기적으로 공개하고 있는가?", "min_stage": 2}, {"id": 24, "major": "투명성", "mid": "정보공개", "minor": "개선 이행 과정 공개", "q": "AI 서비스 평가 결과 및 이용자 의견에 따른 개선 이행 과정을 공개하고 있는가?", "min_stage": 2}, {"id": 25, "major": "투명성", "mid": "정보공개", "minor": "데이터 출처 공개", "q": "AI 학습에 활용된 데이터의 출처와 수집 방법을 공개하고 있는가?", "min_stage": 1}, {"id": 26, "major": "투명성", "mid": "설명 가능성 및 국민 이해 제고", "minor": "설명 가능성", "q": "AI가 내린 결정이나 결과에 대해 기술적으로 설명할 수 있는가?", "min_stage": 2}, {"id": 27, "major": "투명성", "mid": "설명 가능성 및 국민 이해 제고", "minor": "설명 가능성", "q": "AI 서비스의 의사결정 기준이나 조건 등을 사용자가 이해하기 쉽게 설명하고 있는가?", "min_stage": 1}, {"id": 28, "major": "투명성", "mid": "설명 가능성 및 국민 이해 제고", "minor": "서비스 한계 및 오류 가능성", "q": "AI 서비스의 기능, 적용 범위의 한계, 오류 가능성을 안내하고 있는가?", "min_stage": 1}, {"id": 29, "major": "투명성", "mid": "설명 가능성 및 국민 이해 제고", "minor": "용어 일관성", "q": "AI 서비스 내 관련 용어나 개념이 표준화되어 일관성 있게 사용되고 있는가?", "min_stage": 1}, {"id": 30, "major": "투명성", "mid": "운영 개선 및 환류 체계 구축", "minor": "외부 전문가 참여 구조", "q": "AI 서비스의 설계 과정에 외부 전문가 또는 이해관계자들이 공식적으로 참여하는 절차가 마련되어 있는가?", "min_stage": 2}, {"id": 31, "major": "투명성", "mid": "운영 개선 및 환류 체계 구축", "minor": "이의제기 처리", "q": "AI 서비스 결과에 대한 사용자의 이의제기를 체계적으로 접수하고 처리하는 절차가 운영되고 있는가?", "min_stage": 2}, {"id": 32, "major": "투명성", "mid": "운영 개선 및 환류 체계 구축", "minor": "최신 정보 반영", "q": "AI 서비스 결과의 정확성과 신뢰성을 높이기 위해 최신 정보를 반영할 수 있는 체계가 마련되어 있는가?", "min_stage": 2}, {"id": 33, "major": "투명성", "mid": "운영 개선 및 환류 체계 구축", "minor": "관련 근거 제시", "q": "AI 서비스가 제공하는 결과에 대해 관련 법령 등의 근거를 함께 제시하고 있는가?", "min_stage": 2}, {"id": 34, "major": "책임성", "mid": "책임의 주체 설정과 분배", "minor": "책임 주체 명확화", "q": "AI 서비스의 기획, 개발, 도입, 운영, 위기 대응, 폐기 등 단계별 책임자와 담당 조직이 명확히 지정되어 있는가?", "min_stage": 1}, {"id": 35, "major": "책임성", "mid": "책임의 주체 설정과 분배", "minor": "책임 소재 추적", "q": "AI 시스템이 의사결정을 하거나 오류가 발생했을 때 책임 소재를 추적할 수 있는 기록 체계가 구축되어 있는가?", "min_stage": 2}, {"id": 36, "major": "책임성", "mid": "책임의 주체 설정과 분배", "minor": "법적 기준 준수", "q": "AI 서비스 운영에 관련된 법적 요구사항과 책임 범위를 명확히 정의하고 있는가?", "min_stage": 1}, {"id": 37, "major": "책임성", "mid": "책임의 주체 설정과 분배", "minor": "AI 결과물 합법성 검토", "q": "AI 서비스 결과물이 관련 법령과 규정에 부합되는지 정기적으로 검토하고 있는가?", "min_stage": 2}, {"id": 38, "major": "책임성", "mid": "책임의 주체 설정과 분배", "minor": "데이터 합법적 수집·이용", "q": "AI에서 학습·활용하는 데이터가 적절한 경로를 통해 수집·이용되고 있는가?", "min_stage": 1}, {"id": 39, "major": "책임성", "mid": "감사·감독 및 사후관리", "minor": "외부 감사", "q": "AI 시스템에 대한 외부 감사를 받을 수 있는 체계를 갖추고 있는가?", "min_stage": 3}, {"id": 40, "major": "책임성", "mid": "감사·감독 및 사후관리", "minor": "자동화 영향 검토", "q": "AI 서비스의 자동화된 결정이 개인에게 중대한 영향을 미칠 수 있는 경우, 그로 인한 피해 및 간접 영향을 사전에 검토하는 절차가 마련되어 있는가?", "min_stage": 3}, {"id": 41, "major": "책임성", "mid": "감사·감독 및 사후관리", "minor": "인적 감독 체계", "q": "AI 시스템의 결정에 대한 인간의 검토와 개입이 가능한 감독 체계가 마련되어 있는가?", "min_stage": 3}, {"id": 42, "major": "책임성", "mid": "감사·감독 및 사후관리", "minor": "사후 책임", "q": "AI 서비스에 대한 사후 책임 소재를 밝히기 위한 기술적·관리적 장치가 마련되어 있는가?", "min_stage": 3}, {"id": 43, "major": "책임성", "mid": "감사·감독 및 사후관리", "minor": "윤리 검토 체계", "q": "AI 서비스에 대한 윤리적 이슈 발생 시 검토할 수 있는 내부 기구나 위원회가 마련되어 있는가?", "min_stage": 2}, {"id": 44, "major": "책임성", "mid": "사회적 책임 및 피해 대응", "minor": "피해 구제", "q": "AI 서비스의 문제 발생 시 대상자에게 신속하게 알리고 적절한 후속 조치를 이행하는 절차가 마련되어 있는가?", "min_stage": 3}, {"id": 45, "major": "책임성", "mid": "사회적 책임 및 피해 대응", "minor": "피해 재발 방지", "q": "AI 서비스의 문제점이나 한계가 발견될 경우 이를 신속하게 개선하고, 재발을 방지하는 환류 체계가 마련되어 있는가?", "min_stage": 3}, {"id": 46, "major": "안전성", "mid": "보안 및 접근 통제", "minor": "보안 체계", "q": "AI 시스템에 대한 보안 위협을 탐지하고 대응할 체계가 구축되어 있는가?", "min_stage": 2}, {"id": 47, "major": "안전성", "mid": "보안 및 접근 통제", "minor": "데이터 접근 관리", "q": "AI 시스템의 운영에 필요한 개인정보를 포함한 데이터의 접근 통제 및 권한 관리에 대한 정책이 수립되어 있는가?", "min_stage": 2}, {"id": 48, "major": "안전성", "mid": "보안 및 접근 통제", "minor": "접근 권한 관리", "q": "AI 시스템에 대한 권한별 접근 통제와 인증 체계가 구현되어 있는가?", "min_stage": 2}, {"id": 49, "major": "안전성", "mid": "보안 및 접근 통제", "minor": "AI 공격 대응 계획", "q": "AI 시스템의 모델 및 데이터에 대한 공격(프롬프트 해킹 등)에 대해 대응 계획을 주기적으로 갱신·관리하고 있는가?", "min_stage": 2}, {"id": 50, "major": "안전성", "mid": "예방·점검·모니터링", "minor": "시스템 안정성", "q": "AI 시스템이 예상하지 못한 상황에서 안정적으로 작동하도록 설계되어 있는가?", "min_stage": 2}, {"id": 51, "major": "안전성", "mid": "예방·점검·모니터링", "minor": "정기적 기술 점검 및 관리", "q": "AI 시스템 장애 예방을 위한 정기적으로 기술 점검과 관리를 실시하고 있는가?", "min_stage": 2}, {"id": 52, "major": "안전성", "mid": "예방·점검·모니터링", "minor": "시험 및 검증", "q": "AI 서비스 개시 전 다양한 시나리오로 시험·검증하는 체계를 갖추고 있는가?", "min_stage": 2}, {"id": 53, "major": "안전성", "mid": "예방·점검·모니터링", "minor": "잠재적인 위험 분석 및 대응", "q": "AI 서비스 운영 중 나타날 수 있는 잠재적 위험을 지속적으로 발굴하고 대응책을 마련하고 있는가?", "min_stage": 3}, {"id": 54, "major": "안전성", "mid": "예방·점검·모니터링", "minor": "주의 사항 안내", "q": "AI 서비스의 안전한 이용을 위한 주의사항, 사용자 오류 시 대응 방안 등을 명확히 안내하고 있는가?", "min_stage": 1}, {"id": 55, "major": "안전성", "mid": "위기·장애 대응 및 복구", "minor": "위기 대응 및 복구 체계", "q": "AI 시스템 장애, 재난, 데이터 손실 등 위기 상황에 대비한 백업 및 복구를 위한 매뉴얼을 마련하고 있는가?", "min_stage": 2}, {"id": 56, "major": "안전성", "mid": "위기·장애 대응 및 복구", "minor": "오남용 및 악용 방지 체계", "q": "AI 서비스가 범죄, 허위 정보 유포 등 공공의 이익을 해치는 방향으로 악용되지 않도록 장치 및 체계가 마련되어 있는가?", "min_stage": 1}, {"id": 57, "major": "안전성", "mid": "위기·장애 대응 및 복구", "minor": "장애 감지 시스템", "q": "AI 시스템의 비정상적인 행동 패턴이나 오작동을 감지하고 대응하는 체계가 마련되어 있는가?", "min_stage": 2}, {"id": 58, "major": "안전성", "mid": "위기·장애 대응 및 복구", "minor": "사후 대책 마련", "q": "AI 시스템의 결함이 발생할 경우 보완 및 재발 방지 대책이 마련되어 있는가?", "min_stage": 2}, {"id": 59, "major": "안전성", "mid": "위기·장애 대응 및 복구", "minor": "오작동 대응", "q": "AI 서비스 오류, 오작동 등으로 정상적인 서비스 제공이 불가능할 경우 긴급 제동 또는 대체 서비스 제공 등의 대응체계가 마련되어 있는가?", "min_stage": 2}, {"id": 60, "major": "안전성", "mid": "위기·장애 대응 및 복구", "minor": "비상 연락 체계 구축", "q": "AI 서비스 관련 보안·안전 문제가 발생했을 경우 사용자가 신속하게 연락 및 신고할 수 있는 체계가 구축되어 있는가?", "min_stage": 1}, {"id": 61, "major": "프라이버시 보호", "mid": "개인정보 처리 적법성", "minor": "개인정보 수집 제한", "q": "AI 시스템이 목적 달성에 필요한 최소한의 개인정보만을 수집하고 있는가?", "min_stage": 1}, {"id": 62, "major": "프라이버시 보호", "mid": "개인정보 처리 적법성", "minor": "사생활 침해방지 평가", "q": "AI 시스템이 사생활의 비밀과 자유를 침해할 수 있는 요소를 사전에 식별·평가하고 조치하는 체계가 마련되어 있는가?", "min_stage": 2}, {"id": 63, "major": "프라이버시 보호", "mid": "개인정보 처리 적법성", "minor": "목적 외 사용 제한", "q": "AI 서비스를 위해 수집한 정보의 활용 범위를 명확하게 명시하고, 명시된 목적에 따라 사용되도록 통제 체계가 구축되어 있는가?", "min_stage": 1}, {"id": 64, "major": "프라이버시 보호", "mid": "관리적·기술적 조치", "minor": "개인정보 안전 관리", "q": "AI 시스템 개발·활용 과정에서 처리되는 개인정보의 안전한 관리를 위한 적절한 관리적·기술적 보호조치가 적용되어 있는가?", "min_stage": 1}, {"id": 65, "major": "프라이버시 보호", "mid": "관리적·기술적 조치", "minor": "불필요한 개인 식별·추론 방지", "q": "AI 서비스에서 불필요한 개인 식별, 개인정보 추론 가능성을 최소화하는 조치를 수행하고 있는가?", "min_stage": 2}, {"id": 66, "major": "프라이버시 보호", "mid": "관리적·기술적 조치", "minor": "개인정보 파기", "q": "AI 시스템에서 수집된 개인정보를 활용 이후 안전하게 파기하고 있는가?", "min_stage": 1}, {"id": 67, "major": "프라이버시 보호", "mid": "정보주체 권리 보호", "minor": "신고 및 구제 절차", "q": "AI 서비스로 인해 개인정보 및 사생활 침해나 권리 제한이 발생한 경우 신고·이의제기·구제 절차가 마련되어 있는가?", "min_stage": 2}, {"id": 68, "major": "프라이버시 보호", "mid": "정보주체 권리 보호", "minor": "정보 주체 통제권 보장", "q": "AI 서비스에 대해 사용자가 자신의 데이터를 열람, 정정, 삭제할 수 있는 권한이 보장되어 있는가?", "min_stage": 1}];
+
+const SOFT_TYPES = new Set(['윤리기준', '가이드라인', '국가표준(KS)', '점검표', '안내서']);
+const STORAGE_KEY = 'kr_ai_law_v5_checklist_ids';
+
+function loadSavedChecks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kr_ai_law_v4_checklist_ids');
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveChecks(setObj) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+  } catch (e) {}
+}
+
+let state = {
+  search: '',
+  domain: 'ALL',
+  view: 'card',
+  ethicsYear: 'ALL',
+  chkStage: 3,
+  chkMajor: 'ALL',
+  chkSearch: '',
+  checkedIds: loadSavedChecks()
+};
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('원문 URL이 클립보드에 복사되었습니다.'))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('원문 URL이 복사되었습니다.'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function switchTab(tabKey) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabKey));
+}
+
+function jumpFilter(domainKey) {
+  switchTab('ministries');
+  state.domain = domainKey;
+  document.querySelectorAll('#domainFilters .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.domain === domainKey);
+  });
+  renderMinistries();
+  document.getElementById('tab-ministries').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function domainTagClass(d) {
+  if (d === '발전') return 'tag-dev';
+  if (d === '융합(AX)') return 'tag-ax';
+  if (d === '안전·신뢰') return 'tag-safe';
+  return 'tag-abuse';
+}
+
+function renderDomainChart() {
+  const domains = [
+    { key: '안전·신뢰', label: '③ AI 안전·신뢰', color: '#463578' },
+    { key: '융합(AX)', label: '② AI 융합(AX)', color: '#2c7d67' },
+    { key: '발전', label: '① AI 발전', color: '#2554b0' },
+    { key: '오남용 방지', label: '④ AI 오남용 방지', color: '#b83b3b' }
+  ];
+  const counts = domains.map(d => ({
+    ...d,
+    count: MINISTRIES.filter(m => m.domains.includes(d.key)).length
+  }));
+  const maxVal = Math.max(...counts.map(c => c.count), 1);
+
+  document.getElementById('domainChartBars').innerHTML = counts.map(c => `
+    <div class="bar-row" style="cursor:pointer;" onclick="jumpFilter('${c.key}')">
+      <div class="bar-label">${c.label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c.count/maxVal)*100)}%;background:${c.color};"></div></div>
+      <div class="bar-num">${c.count}건</div>
+    </div>
+  `).join('');
+
+  document.getElementById('statSplitCount').textContent = MINISTRIES.filter(m => m.split_flag).length + '건';
+  document.getElementById('statEthicsCount').textContent = MINISTRIES.filter(m => m.has_ethics).length + '개 기관';
+}
+
+function getFilteredMinistries() {
+  const q = state.search.trim().toLowerCase();
+  return MINISTRIES.filter(m => {
+    if (state.domain === 'SPLIT' && !m.split_flag) return false;
+    if (state.domain === 'ETHICS' && !m.has_ethics) return false;
+    if (!['ALL', 'SPLIT', 'ETHICS'].includes(state.domain) && !m.domains.includes(state.domain)) return false;
+    if (!q) return true;
+    const hay = [
+      m.authority, m.enforcement, m.category, m.scope,
+      ...m.domains,
+      ...m.laws.map(l => l.name + ' ' + l.meta + ' ' + l.type)
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function renderLawEntry(l) {
+  const isSoft = SOFT_TYPES.has(l.type);
+  const safeUrl = (l.url || '').replace(/'/g, "\\'");
+  const titleHtml = l.url
+    ? `<div class="law-head-row"><a class="law-link" href="${l.url}" target="_blank" rel="noopener">↗ ${l.name}</a><button class="copy-btn" onclick="copyText('${safeUrl}')">복사</button></div>`
+    : `<div class="law-head-row"><span class="law-nolink">• ${l.name}</span></div>`;
+  return `
+    <li class="law-item">
+      ${titleHtml}
+      <div class="law-meta">
+        <span class="${isSoft ? 'law-type-soft' : 'law-type'}">${l.type}</span>
+        ${l.fixed ? '<span class="tag tag-fixed" style="padding:2px 7px;font-size:11px;">시점고정</span>' : ''}
+        <span>${l.meta}</span>
+      </div>
+    </li>
+  `;
+}
+
+function renderMinistries() {
+  const list = getFilteredMinistries();
+  document.getElementById('resultCount').textContent = `총 ${list.length}개 항목 표시 중 (전체 ${MINISTRIES.length}개)`;
+  const container = document.getElementById('ministryContainer');
+
+  if (list.length === 0) {
+    container.innerHTML = '<div class="section-card" style="text-align:center;color:#667085;">검색 조건에 해당하는 부처 또는 법령이 없습니다.</div>';
+    return;
+  }
+
+  if (state.view === 'card') {
+    container.innerHTML = `<div class="card-grid">${list.map(m => `
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">${m.authority}</h3>
+            <div class="card-cat">${m.category}</div>
+          </div>
+          <div class="tag-row">
+            ${m.domains.map(d => `<span class="tag ${domainTagClass(d)}">${d}</span>`).join('')}
+            ${m.split_flag ? '<span class="tag tag-split">소관·집행 분리</span>' : ''}
+            ${m.has_ethics ? '<span class="tag tag-soft">윤리기준·표준</span>' : ''}
+          </div>
+        </div>
+        <div class="org-box">
+          <div><strong>입법·규범 소관기관</strong>${m.authority}</div>
+          <div><strong>주요 집행기관</strong>${m.enforcement}</div>
+        </div>
+        <p class="scope-text">${m.scope}</p>
+        <ul class="law-list">${m.laws.map(renderLawEntry).join('')}</ul>
+      </article>
+    `).join('')}</div>`;
+  } else {
+    container.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:54px;">No</th>
+              <th style="width:170px;">입법·규범 소관기관</th>
+              <th style="width:200px;">주요 집행기관</th>
+              <th style="width:150px;">영역·구분</th>
+              <th style="width:310px;">AI 입법·규율 권한 범위</th>
+              <th>소관 법령 및 윤리기준·가이드라인</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(m => `
+              <tr>
+                <td>${m.id}</td>
+                <td><strong>${m.authority}</strong>${m.split_flag ? '<br><span class="tag tag-split" style="margin-top:6px;">소관·집행 분리</span>' : ''}</td>
+                <td>${m.enforcement}</td>
+                <td>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                    ${m.domains.map(d => `<span class="tag ${domainTagClass(d)}">${d}</span>`).join('')}
+                    ${m.has_ethics ? '<span class="tag tag-soft">윤리기준·표준</span>' : ''}
+                  </div>
+                </td>
+                <td><div style="font-weight:700;margin-bottom:5px;color:var(--text);">${m.category}</div><div style="color:var(--text-muted);">${m.scope}</div></td>
+                <td><ul class="law-list" style="border:none;padding:0;gap:10px;">${m.laws.map(renderLawEntry).join('')}</ul></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+}
+
+function renderBasicAct() {
+  document.getElementById('basicActBody').innerHTML = BASIC_ACT.map(r => `
+    <tr>
+      <td><span class="tag ${r.law === 'AI 기본법' ? 'tag-dev' : 'tag-ax'}">${r.law}</span></td>
+      <td><strong>${r.article}</strong></td>
+      <td><strong>${r.title}</strong></td>
+      <td>${r.revision}</td>
+      <td>${r.decree}</td>
+      <td>${r.checkpoint}</td>
+    </tr>
+  `).join('');
+}
+
+function renderEthicsTimeline() {
+  const list = ETHICS_TIMELINE.filter(item => state.ethicsYear === 'ALL' || item.year === state.ethicsYear);
+  document.getElementById('ethicsTimelineContainer').innerHTML = list.map(item => `
+    <div class="tl-item ${item.highlight ? 'tl-hl' : ''}">
+      <div class="tl-head">
+        <div>
+          <span class="tl-date">${item.date}</span> &nbsp;·&nbsp;
+          <span class="tl-title">${item.title}</span>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-safe">${item.ministry}</span>
+          <span class="tag tag-soft">${item.kind}</span>
+        </div>
+      </div>
+      <p class="tl-desc">${item.details}</p>
+    </div>
+  `).join('');
+}
+
+function renderGlobalRefs() {
+  document.getElementById('globalRefsBody').innerHTML = GLOBAL_REFS.map(g => `
+    <tr>
+      <td><strong>${g.region}</strong></td>
+      <td>${g.date}</td>
+      <td><strong>${g.name}</strong></td>
+      <td>${g.note}</td>
+    </tr>
+  `).join('');
+}
+
+function renderSixStandards() {
+  document.getElementById('sixStandardsGrid').innerHTML = SIX_STANDARDS.map(s => `
+    <div class="std-card">
+      <div class="std-head">
+        <div class="std-title">${s.no} ${s.name} <span style="font-size:13px;font-weight:600;color:var(--text-light);">(${s.en})</span></div>
+        <div class="tag-row">
+          <span class="tag tag-ax">${s.perspective}</span>
+          <span class="tag tag-safe">${s.count}</span>
+        </div>
+      </div>
+      <p class="std-summary">${s.summary}</p>
+      <ul class="std-list">${s.principles.map(p => `<li>${p}</li>`).join('')}</ul>
+      <div class="std-foot">
+        <strong>관련 법령:</strong> ${s.laws}<br>
+        <strong>적용 예시:</strong> ${s.example}
+      </div>
+    </div>
+  `).join('');
+}
+
+const STAGE_GUIDES = {
+  1: '1단계(적용 · AI 기초 활용 · 27개): 검색·추천, 문서 작성, 도서 추천, 회의록 요약, 다국어 번역 등 행정 보조도구',
+  2: '2단계(응용 · AI 의사결정 지원 · 57개): 분석·예측·시뮬레이션 기반 의사결정 근거 제공 (위기가구 예측, 신호체계 개선안 등)',
+  3: '3단계(융합 · AI 자율결정 기반 · 68개): 사람의 관리·통제하에 실시간 판단·결정·행동 수행 (자율주행, 스마트 교통제어, 홍수 예·경보 등)'
+};
+
+const MAJORS = ['공공성', '형평성', '투명성', '책임성', '안전성', '프라이버시 보호'];
+
+function getStageApplicableItems() {
+  return CHECKLIST.filter(item => item.min_stage <= state.chkStage);
+}
+
+function getFilteredChecklist() {
+  const applicable = getStageApplicableItems();
+  const q = state.chkSearch.trim().toLowerCase();
+  return applicable.filter(item => {
+    if (state.chkMajor !== 'ALL' && item.major !== state.chkMajor) return false;
+    if (!q) return true;
+    return (item.major + ' ' + item.mid + ' ' + item.minor + ' ' + item.q).toLowerCase().includes(q);
+  });
+}
+
+function renderChecklist() {
+  const applicable = getStageApplicableItems();
+  const filtered = getFilteredChecklist();
+
+  const checkedCount = applicable.filter(item => state.checkedIds.has(item.id)).length;
+  const pct = applicable.length ? Math.round((checkedCount / applicable.length) * 100) : 0;
+
+  document.getElementById('stageGuideText').textContent = STAGE_GUIDES[state.chkStage];
+  document.getElementById('chkProgressLabel').textContent = `이행률: ${checkedCount} / ${applicable.length} (${pct}%)`;
+  document.getElementById('chkProgressFill').style.width = pct + '%';
+
+  document.getElementById('catProgressGrid').innerHTML = MAJORS.map(mj => {
+    const sub = applicable.filter(i => i.major === mj);
+    const done = sub.filter(i => state.checkedIds.has(i.id)).length;
+    const p = sub.length ? Math.round((done / sub.length) * 100) : 0;
+    return `
+      <div class="cat-prog-item">
+        <div class="cat-prog-top"><span>${mj}</span><span>${done}/${sub.length} (${p}%)</span></div>
+        <div class="cat-prog-bar"><div class="cat-prog-fill" style="width:${p}%;"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  const tbody = document.getElementById('checklistBody');
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#667085;padding:32px;">조건에 해당하는 점검항목이 없습니다.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => `
+    <tr>
+      <td class="chk-cell">
+        <input type="checkbox" ${state.checkedIds.has(item.id) ? 'checked' : ''} onchange="toggleCheck(${item.id}, this.checked)">
+      </td>
+      <td><strong>${item.id}</strong></td>
+      <td><span class="tag tag-safe">${item.major}</span></td>
+      <td>${item.mid}</td>
+      <td><strong>${item.minor}</strong></td>
+      <td>${item.q}</td>
+      <td style="text-align:center;">${item.min_stage <= 1 ? '<span class="dot-on">●</span>' : '<span class="dot-off">·</span>'}</td>
+      <td style="text-align:center;">${item.min_stage <= 2 ? '<span class="dot-on">●</span>' : '<span class="dot-off">·</span>'}</td>
+      <td style="text-align:center;"><span class="dot-on">●</span></td>
+    </tr>
+  `).join('');
+}
+
+function toggleCheck(id, checked) {
+  if (checked) state.checkedIds.add(id);
+  else state.checkedIds.delete(id);
+  saveChecks(state.checkedIds);
+  renderChecklist();
+}
+
+function checkAllVisible() {
+  getFilteredChecklist().forEach(item => state.checkedIds.add(item.id));
+  saveChecks(state.checkedIds);
+  renderChecklist();
+  showToast('현재 표시된 점검항목을 모두 체크했습니다.');
+}
+
+function resetChecks() {
+  state.checkedIds.clear();
+  saveChecks(state.checkedIds);
+  renderChecklist();
+  showToast('점검 체크 내역이 초기화되었습니다.');
+}
+
+function setView(v) {
+  state.view = v;
+  document.getElementById('btnCardView').classList.toggle('active', v === 'card');
+  document.getElementById('btnTableView').classList.toggle('active', v === 'table');
+  renderMinistries();
+}
+
+function downloadCSV(rows, filename) {
+  const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(filename + ' 파일을 저장했습니다.');
+}
+
+function exportMinistriesCSV() {
+  const list = getFilteredMinistries();
+  const rows = [['번호','입법·규범 소관기관','주요 집행기관','소관집행분리','윤리기준보유','영역','분야','권한범위','법령·규범명','구분','기준/메타','원문URL']];
+  list.forEach(m => {
+    m.laws.forEach(l => {
+      rows.push([
+        m.id, m.authority, m.enforcement, m.split_flag ? 'Y' : 'N', m.has_ethics ? 'Y' : 'N',
+        m.domains.join('/'), m.category, m.scope, l.name, l.type, l.meta, l.url || ''
+      ]);
+    });
+  });
+  downloadCSV(rows, 'korea_ai_legislative_authority_v5_2026.csv');
+}
+
+function exportChecklistCSV() {
+  const applicable = getStageApplicableItems();
+  const rows = [['문항번호','대항목','중항목','소항목','세부 자율점검 사항','1단계(적용)','2단계(응용)','3단계(융합)','이행여부']];
+  applicable.forEach(item => {
+    rows.push([
+      item.id, item.major, item.mid, item.minor, item.q,
+      item.min_stage <= 1 ? 'Y' : '', item.min_stage <= 2 ? 'Y' : '', 'Y',
+      state.checkedIds.has(item.id) ? '이행' : '미점검'
+    ]);
+  });
+  downloadCSV(rows, `public_ai_ethics_checklist_stage${state.chkStage}_2026.csv`);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.search = e.target.value;
+  renderMinistries();
+});
+
+document.querySelectorAll('#domainFilters .pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#domainFilters .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    state.domain = pill.dataset.domain;
+    renderMinistries();
+  });
+});
+
+document.querySelectorAll('#ethicsYearFilters .pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#ethicsYearFilters .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    state.ethicsYear = pill.dataset.year;
+    renderEthicsTimeline();
+  });
+});
+
+document.querySelectorAll('#stageFilters .pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#stageFilters .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    state.chkStage = Number(pill.dataset.stage);
+    renderChecklist();
+  });
+});
+
+document.querySelectorAll('#majorFilters .pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#majorFilters .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    state.chkMajor = pill.dataset.major;
+    renderChecklist();
+  });
+});
+
+document.getElementById('chkSearch').addEventListener('input', e => {
+  state.chkSearch = e.target.value;
+  renderChecklist();
+});
+
+renderDomainChart();
+renderMinistries();
+renderBasicAct();
+renderEthicsTimeline();
+renderGlobalRefs();
+renderSixStandards();
+renderChecklist();
+</script>
+</body>
+</html>
