@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>현대 IT·반도체·보안·산업 핵심 용어사전 100선</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Tier 3 Utilitarian · Reference & Technical Specs · Compact answer-first hero · 8 sections (6-Tier SVG → Semiconductor Table #1 → Connectivity 2-col grid → AI/Data Table #2 → Cloud 2-col grid → Security 2-col grid → Economy/Business Table #3 → Confused Pairs Full-Bleed Band 2-col grid) · IBM Plex Sans KR + JetBrains Mono · Crisp Gallery White (#FFFFFF) + Cobalt (#1D4ED8 / #1E3A8A) + Teal (#0F766E / #115E59) · 0px radius · Hero scope numeral (100) · 6-tier IT-to-Business SVG diagram */
+
+    :root {
+      --paper: #FFFFFF;
+      --band: #F4F6F8;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #4B5563;
+      --hair: #D1D5DB;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #0F766E;
+      --accent-2-text: #115E59;
+      --pad-x: clamp(24px, 9.5vw, 108px);
+      --sans: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px var(--pad-x) 88px;
+      background: var(--paper);
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .col-1-9 { grid-column: 1 / span 9; }
+    .col-10-12 { grid-column: 10 / -1; }
+
+    header.hero {
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--ink);
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-wrap: pretty;
+      color: var(--ink);
+    }
+
+    .deck {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink2);
+      max-width: 66ch;
+    }
+
+    .hero-metric {
+      border-left: 1px solid var(--hair);
+      padding-left: 24px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-num {
+      font-family: var(--mono);
+      font-size: clamp(44px, 4.8vw, 60px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent-text);
+      margin: 0 0 8px;
+      white-space: nowrap;
+    }
+
+    .hero-metric-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--mute);
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .toc-strip a {
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .toc-strip a:hover {
+      text-decoration: underline;
+    }
+
+    .sec-s { margin-top: 64px; }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 2.5vw, 30px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+      color: var(--ink);
+    }
+
+    .sec-lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--ink2);
+      max-width: 68ch;
+    }
+
+    figure { margin: 0; }
+
+    .fig-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+      margin: 0 0 14px;
+      letter-spacing: -0.015em;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mute);
+    }
+
+    .stack-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      padding: 16px 0;
+    }
+
+    .stack-svg .layer { transition: opacity 0.16s ease; cursor: default; }
+    .stack-svg:hover .layer { opacity: 0.45; }
+    .stack-svg .layer:hover { opacity: 1; }
+    .stack-svg .layer:hover rect.layer-bg { stroke-width: 2.5; }
+
+    /* 2-Column Open Definition Grid */
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 36px;
+      row-gap: 0;
+      margin: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .def-item {
+      padding: 18px 0 20px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .def-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .term-code {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .term-ko {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .term-full {
+      margin: 0 0 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    .def-body {
+      margin: 0 0 7px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+
+    .def-ex {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--mute);
+    }
+
+    .def-ex strong {
+      color: var(--accent-2-text);
+      font-weight: 600;
+    }
+
+    /* Open Tables (exactly 3) */
+    .table-wrap { overflow: visible; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      font-size: 14.5px;
+    }
+
+    thead th {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      color: var(--mute);
+      padding: 11px 14px 11px 0;
+      border-bottom: 1px solid var(--ink);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      vertical-align: top;
+      padding: 13px 14px 13px 0;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink2);
+      line-height: 1.56;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    td.col-term { width: 28%; color: var(--ink); }
+    td.col-term .t-main { display: block; font-weight: 700; font-size: 15px; color: var(--ink); }
+    td.col-term .t-code { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent-text); margin-top: 2px; }
+    td.col-term .t-full { display: block; font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 2px; line-height: 1.38; }
+    td.col-ex { width: 25%; font-size: 13.5px; color: var(--mute); }
+
+    /* Full-Bleed Band (1) */
+    .full-band {
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 52px var(--pad-x) 56px;
+      background: var(--band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 36px;
+      border-top: 1px solid var(--ink);
+    }
+
+    .pair-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .pair-title {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .pair-row {
+      margin: 0 0 5px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink2);
+    }
+
+    .pair-row strong { color: var(--ink); }
+
+    .closing-quote {
+      margin: 52px 0 0;
+      padding: 18px 0 0 24px;
+      border-left: 3px solid var(--accent);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 66ch;
+    }
+
+    .closing-quote span {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    @media screen and (max-width: 860px) {
+      .col-1-9, .col-10-12 { grid-column: 1 / -1; }
+      .hero-metric {
+        border-left: none;
+        border-top: 1px solid var(--hair);
+        padding-left: 0;
+        padding-top: 20px;
+        margin-top: 20px;
+      }
+      .def-grid, .pair-grid { grid-template-columns: 1fr; }
+    }
+
+    @media screen and (max-width: 720px) {
+      .table-wrap { overflow-x: auto; }
+      td.col-term, td.col-ex { width: auto; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .def-item, .pair-item { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero grid">
+    <div class="col-1-9">
+      <h1>현대 IT·반도체·보안·산업 핵심 용어사전 100선</h1>
+      <p class="deck">HBM·CXL 같은 메모리 반도체부터 IoT·클라우드, 소버린 AI·데이터 사일로, 제로 트러스트·양자내성암호, 그리고 DX/AX·ERP·핀테크 등 경제·경영·산업 연계 기술까지 실무와 뉴스의 핵심 용어 100가지를 영문 원어 풀이와 함께 정리했습니다.</p>
+      <ul class="toc-strip">
+        <li><a href="#sec-semi">1. 반도체·메모리 (16)</a></li>
+        <li><a href="#sec-conn">2. 연결·인프라 (14)</a></li>
+        <li><a href="#sec-ai">3. AI·데이터 (20)</a></li>
+        <li><a href="#sec-cloud">4. 클라우드·개발 (14)</a></li>
+        <li><a href="#sec-sec">5. 정보보안·신뢰 (18)</a></li>
+        <li><a href="#sec-biz">6. 경제·경영·산업 (18)</a></li>
+        <li><a href="#sec-pairs">헷갈리는 8쌍 비교</a></li>
+      </ul>
+    </div>
+    <div class="hero-metric col-10-12">
+      <p class="hero-num">100</p>
+      <p class="hero-metric-desc">6개 핵심 기술·산업 영역, 전 용어 영문 원어 풀이 및 8쌍 비교 수록</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Architecture Diagram -->
+    <section class="sec-s">
+      <figure>
+        <p class="fig-title">반도체·메모리(1층) 위에 연결(2층)·클라우드(3층)·AI(4층)가 쌓여 경제·경영·산업 혁신(5층)을 만들고, 정보보안이 전 구간을 보호합니다</p>
+        <svg class="stack-svg" viewBox="0 0 700 450" width="100%" role="img" aria-label="현대 IT·반도체·보안·산업 6계층 구조도">
+          <defs>
+            <marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 8 L 5 2 L 9 8 z" fill="#4B5563" />
+            </marker>
+          </defs>
+
+          <!-- Vertical Security Bar on Right -->
+          <g class="layer">
+            <title>정보보안·신뢰(18개): 제로 트러스트, 패스키, SIEM/SOAR, EDR/XDR, PQC, DLP, ISMS-P가 전 계층을 보호합니다.</title>
+            <rect class="layer-bg" x="546" y="14" width="140" height="422" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5" />
+            <text x="616" y="170" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="16" font-weight="700" fill="#115E59">정보보안 · 신뢰</text>
+            <text x="616" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#115E59">18개 핵심 용어</text>
+            <text x="616" y="224" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">제로 트러스트 · IAM</text>
+            <text x="616" y="246" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">SIEM · SOAR · EDR</text>
+            <text x="616" y="268" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">PQC · DLP · ISMS-P</text>
+          </g>
+
+          <!-- Layer 5: Economy & Business -->
+          <g class="layer">
+            <title>경제·경영·산업(18개): DX/AX, 핀테크, ERP, CRM, SCM, MES, ESG 테크 등 비즈니스 가치 창출 영역입니다.</title>
+            <rect class="layer-bg" x="14" y="14" width="510" height="68" fill="#EEF2FF" stroke="#1D4ED8" stroke-width="2" />
+            <text x="30" y="41" font-family="IBM Plex Sans KR, sans-serif" font-size="15.5" font-weight="700" fill="#1E3A8A">5. 경제 · 경영 · 산업 테크 (18)</text>
+            <text x="30" y="63" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">DX/AX · FinTech · ERP/CRM/SCM · MES · RPA · CBDC · ESG</text>
+            <text x="506" y="52" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#1E3A8A">산업가치</text>
+          </g>
+          <line x1="269" y1="98" x2="269" y2="85" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow-up)" />
+
+          <!-- Layer 4: AI & Data -->
+          <g class="layer">
+            <title>AI·데이터(20개): 생성형 AI, 소버린 AI, 데이터 사일로, RAG, 피지컬 AI, 데이터 거버넌스 영역입니다.</title>
+            <rect class="layer-bg" x="14" y="102" width="510" height="68" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5" />
+            <text x="30" y="129" font-family="IBM Plex Sans KR, sans-serif" font-size="15.5" font-weight="700" fill="#1E3A8A">4. AI · 데이터 · 거버넌스 (20)</text>
+            <text x="30" y="151" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">소버린 AI · 데이터 사일로 · LLM · RAG · 에이전트 · 피지컬 AI</text>
+            <text x="506" y="140" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#1E3A8A">지능화</text>
+          </g>
+          <line x1="269" y1="186" x2="269" y2="173" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow-up)" />
+
+          <!-- Layer 3: Cloud & Dev -->
+          <g class="layer">
+            <title>클라우드·컴퓨팅(14개): SaaS/PaaS/IaaS, 엣지, 쿠버네티스, MSA, DevOps, 양자 컴퓨팅 영역입니다.</title>
+            <rect class="layer-bg" x="14" y="190" width="510" height="68" fill="#FFFFFF" stroke="#374151" stroke-width="1.5" />
+            <text x="30" y="217" font-family="IBM Plex Sans KR, sans-serif" font-size="15.5" font-weight="700" fill="#111827">3. 클라우드 · 컴퓨팅 · 개발 (14)</text>
+            <text x="30" y="239" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">클라우드(SaaS) · 엣지 · 디지털 트윈 · 컨테이너/K8s · DevOps</text>
+            <text x="506" y="228" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#4B5563">연산플랫폼</text>
+          </g>
+          <line x1="269" y1="274" x2="269" y2="261" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow-up)" />
+
+          <!-- Layer 2: Connectivity -->
+          <g class="layer">
+            <title>연결·인프라(14개): ICT, IoT, 5G/6G, API, CDN, VPN, Wi-Fi 7, 저궤도 위성통신 영역입니다.</title>
+            <rect class="layer-bg" x="14" y="278" width="510" height="68" fill="#FFFFFF" stroke="#374151" stroke-width="1.5" />
+            <text x="30" y="305" font-family="IBM Plex Sans KR, sans-serif" font-size="15.5" font-weight="700" fill="#111827">2. 연결 · 네트워크 · 인프라 (14)</text>
+            <text x="30" y="327" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">ICT · IoT · 5G/6G · API · CDN · VPN · Wi-Fi 7 · 저궤도 위성</text>
+            <text x="506" y="316" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#4B5563">연결·전송</text>
+          </g>
+          <line x1="269" y1="362" x2="269" y2="349" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow-up)" />
+
+          <!-- Layer 1: Semiconductor -->
+          <g class="layer">
+            <title>반도체·메모리(16개): HBM, DRAM, NAND, CXL, PIM, GPU, NPU, 파운드리, EUV, 첨단 패키징 영역입니다.</title>
+            <rect class="layer-bg" x="14" y="366" width="510" height="70" fill="#F4F6F8" stroke="#374151" stroke-width="1.5" />
+            <text x="30" y="394" font-family="IBM Plex Sans KR, sans-serif" font-size="15.5" font-weight="700" fill="#111827">1. 반도체 · 메모리 · 하드웨어 (16)</text>
+            <text x="30" y="416" font-family="IBM Plex Sans KR, sans-serif" font-size="13" fill="#374151">HBM · DRAM · NAND · CXL · PIM · GPU/NPU · 파운드리 · EUV</text>
+            <text x="506" y="405" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#4B5563">물리엔진</text>
+          </g>
+        </svg>
+        <figcaption>현대 IT·산업 100개 용어의 6계층 구조. 하단의 반도체·메모리부터 상단의 경제·경영·산업 응용까지 연결되며 정보보안이 전 구간을 감쌉니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 1: Semiconductor (Table #1) -->
+    <section id="sec-semi" class="sec-s">
+      <h2>반도체 · 메모리 · 하드웨어 (16)</h2>
+      <p class="sec-lead">AI 시대의 연산 속도와 전력 효율을 결정짓는 물리적 엔진입니다. HBM·DRAM·CXL 같은 메모리 반도체부터 GPU·NPU, 파운드리·EUV 공정까지 핵심 16개 용어를 정리했습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>용어 · 원어 풀이</th>
+              <th>핵심 의미</th>
+              <th>산업·활용 예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">고대역폭 메모리</span>
+                <span class="t-code">HBM</span>
+                <span class="t-full">High Bandwidth Memory</span>
+              </td>
+              <td>여러 개의 DRAM 칩을 수직으로 쌓고 미세 구멍(TSV)으로 연결해 데이터 전송 통로를 획기적으로 넓힌 초고속 메모리입니다. AI 가속기(GPU)의 연산 병목을 푸는 핵심 부품입니다.</td>
+              <td class="col-ex">엔비디아 AI 서버 GPU 패키지, 초거대 언어모델(LLM) 학습 데이터센터</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">동적 램</span>
+                <span class="t-code">DRAM</span>
+                <span class="t-full">Dynamic Random Access Memory</span>
+              </td>
+              <td>전원이 켜져 있는 동안 CPU·GPU가 작업 중인 데이터를 빠르게 읽고 쓰는 휘발성 주기억장치입니다. 속도가 매우 빠르지만 전원이 꺼지면 데이터가 사라집니다.</td>
+              <td class="col-ex">PC·서버 메인 메모리(DDR5), 스마트폰 연산 메모리</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">낸드 플래시 메모리</span>
+                <span class="t-code">NAND Flash</span>
+                <span class="t-full">NAND Flash Memory</span>
+              </td>
+              <td>전원이 꺼져도 데이터가 지워지지 않는 비휘발성 저장 반도체입니다. 셀을 수직으로 높게 쌓는 3D V-NAND 기술로 대용량·저비용 저장 공간을 구현합니다.</td>
+              <td class="col-ex">SSD 저장장치, 스마트폰 내장 스토리지, USB·메모리카드</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">컴퓨트 익스프레스 링크</span>
+                <span class="t-code">CXL</span>
+                <span class="t-full">Compute Express Link</span>
+              </td>
+              <td>CPU, GPU, 메모리, 가속기를 하나의 고속 인터페이스로 통합 연결하는 차세대 표준입니다. 서버의 물리적 슬롯 한계를 넘어 메모리 용량을 유연하게 확장(메모리 풀링)할 수 있습니다.</td>
+              <td class="col-ex">AI 데이터센터 대용량 메모리 확장, 인메모리 데이터베이스 서버</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">지능형 반도체(연산 통합 메모리)</span>
+                <span class="t-code">PIM</span>
+                <span class="t-full">Processing-in-Memory</span>
+              </td>
+              <td>데이터 저장만 하던 메모리 칩 내부에 연산 프로세서 기능을 직접 넣은 차세대 반도체입니다. CPU와 메모리 사이 데이터 이동을 줄여 AI 추론 전력과 지연을 크게 낮춥니다.</td>
+              <td class="col-ex">저전력 AI 추론 서버, 온디바이스 AI 메모리 가속</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">저전력 모바일 D램</span>
+                <span class="t-code">LPDDR</span>
+                <span class="t-full">Low Power Double Data Rate</span>
+              </td>
+              <td>배터리로 작동하는 스마트폰·노트북·차량용 시스템에 맞춰 소비 전력을 대폭 낮춘 DRAM 규격입니다. 최근에는 온디바이스 AI 구동과 저전력 AI 서버에도 폭넓게 쓰입니다.</td>
+              <td class="col-ex">플래그십 스마트폰, AI 노트북, 자율주행차 인포테인먼트</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">그래픽 전용 D램</span>
+                <span class="t-code">GDDR</span>
+                <span class="t-full">Graphics Double Data Rate</span>
+              </td>
+              <td>고해상도 영상·3D 그래픽과 대량 병렬 연산을 빠르게 처리하도록 설계된 고속 메모리입니다. HBM보다 비용이 낮아 게임용 그래픽카드와 추론용 AI 카드에 널리 쓰입니다.</td>
+              <td class="col-ex">게이밍 GPU, 워크스테이션 그래픽카드, 보급형 AI 추론 가속기</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">솔리드 스테이트 드라이브</span>
+                <span class="t-code">SSD</span>
+                <span class="t-full">Solid State Drive</span>
+              </td>
+              <td>회전하는 자기 디스크(HDD) 대신 낸드 플래시 메모리로 데이터를 저장하는 고속 저장장치입니다. 소음이 없고 충격에 강하며 AI 데이터센터의 대용량 고속 읽기(eSSD)에 필수입니다.</td>
+              <td class="col-ex">기업용 데이터센터 eSSD, 노트북 NVMe 저장장치</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">그래픽 처리 장치</span>
+                <span class="t-code">GPU</span>
+                <span class="t-full">Graphics Processing Unit</span>
+              </td>
+              <td>수천 개의 작은 코어로 단순 행렬 연산을 동시에 처리하는 병렬 프로세서입니다. 원래 3D 그래픽용이었으나 딥러닝·생성형 AI 학습의 핵심 엔진이 되었습니다.</td>
+              <td class="col-ex">AI 데이터센터 학습 클러스터, 3D 렌더링, 자율주행 인식 연산</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">신경망 처리 장치</span>
+                <span class="t-code">NPU</span>
+                <span class="t-full">Neural Processing Unit</span>
+              </td>
+              <td>인공신경망(AI) 추론 연산에 특화해 설계한 전용 프로세서입니다. 범용 GPU보다 전력 효율이 훨씬 높아 스마트폰·노트북·엣지 기기의 온디바이스 AI 실행에 핵심입니다.</td>
+              <td class="col-ex">스마트폰 실시간 통역 칩, AI PC, 저전력 AI 추론 가속기</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">텐서 처리 장치</span>
+                <span class="t-code">TPU</span>
+                <span class="t-full">Tensor Processing Unit</span>
+              </td>
+              <td>구글이 딥러닝의 핵심인 텐서(다차원 행렬) 연산을 극대화하기 위해 자체 설계한 주문형 AI 반도체(ASIC)입니다. 대규모 생성형 AI 학습과 서빙 효율을 높입니다.</td>
+              <td class="col-ex">초대형 AI 모델 클라우드 학습, 대규모 AI 검색·추론 인프라</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">파운드리(반도체 위탁생산)</span>
+                <span class="t-code">Foundry</span>
+                <span class="t-full">Semiconductor Foundry</span>
+              </td>
+              <td>설계 전문 기업(팹리스)이 만든 반도체 도면을 받아 초미세 공정 공장에서 대신 제조해 주는 위탁생산 산업입니다. 수십조 원대 설비 투자와 수율 관리가 핵심 경쟁력입니다.</td>
+              <td class="col-ex">TSMC·삼성전자 파운드리 사업부, 2~3나노 첨단 AI 칩 양산</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">팹리스(반도체 설계 전문)</span>
+                <span class="t-code">Fabless</span>
+                <span class="t-full">Fabless Semiconductor Company</span>
+              </td>
+              <td>제조 공장(Fab)을 직접 보유하지 않고 반도체 아키텍처 설계와 소프트웨어 생태계 개발에만 집중하는 기업 형태입니다. 생산은 파운드리에 위탁합니다.</td>
+              <td class="col-ex">엔비디아(NVIDIA), 퀄컴(Qualcomm), AMD, 브로드컴</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">극자외선 노광 기술</span>
+                <span class="t-code">EUV</span>
+                <span class="t-full">Extreme Ultraviolet Lithography</span>
+              </td>
+              <td>파장이 매우 짧은 13.5나노미터 극자외선 빛을 이용해 실리콘 웨이퍼에 초미세 회로를 새기는 핵심 공정 장비·기술입니다. 7나노 이하 첨단 반도체 양산의 필수 관문입니다.</td>
+              <td class="col-ex">최첨단 모바일 AP·AI 가속기 웨이퍼 미세 회로 인쇄</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">칩렛 · 첨단 패키징</span>
+                <span class="t-code">Chiplet / CoWoS</span>
+                <span class="t-full">Chiplet / Chip-on-Wafer-on-Substrate</span>
+              </td>
+              <td>기능별로 쪼갠 작은 반도체 조각(칩렛)과 HBM 메모리를 실리콘 기판(인터포저) 위에 초고밀도로 하나의 칩처럼 결합하는 후공정 기술입니다. 미세공정 한계를 넘는 핵심 열쇠입니다.</td>
+              <td class="col-ex">AI GPU와 HBM을 하나로 묶는 2.5D·3D 첨단 패키징 공정</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">시스템 온 칩</span>
+                <span class="t-code">SoC</span>
+                <span class="t-full">System on Chip</span>
+              </td>
+              <td>CPU, GPU, NPU, 통신 모뎀, 이미지 처리기 등 여러 핵심 기능을 단일 실리콘 칩 하나에 통합한 반도체입니다. 크기와 전력 소비를 줄여 모바일·차량용 기기에 최적화합니다.</td>
+              <td class="col-ex">애플 실리콘(M/A 시리즈), 퀄컴 스냅드래곤, 삼성 엑시노스</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Connectivity (2-col open grid) -->
+    <section id="sec-conn" class="sec-s">
+      <h2>연결 · 네트워크 · 인프라 (14)</h2>
+      <p class="sec-lead">기기(IoT)와 서버, 소프트웨어(API)를 초고속·저지연으로 연결하는 통신 인프라 용어입니다.</p>
+      <div class="def-grid">
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">ICT</span>
+            <span class="term-ko">정보통신기술</span>
+          </div>
+          <p class="term-full">Information and Communications Technology</p>
+          <p class="def-body">정보기술(IT)에 통신(Communication)을 결합한 개념입니다. 컴퓨터·소프트웨어로 데이터를 처리하는 데 그치지 않고 인터넷·모바일·방송망으로 실시간 전달하고 융합하는 기술 전반을 가리킵니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 원격 의료 시스템, 스마트 시티 교통 관제, 공공 와이파이 인프라</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">IoT</span>
+            <span class="term-ko">사물인터넷</span>
+          </div>
+          <p class="term-full">Internet of Things</p>
+          <p class="def-body">가전·자동차·공장 기계 등 일상 사물에 센서와 통신 모듈을 달아 인터넷으로 데이터를 주고받는 기술입니다. 사람 개입 없이 사물이 스스로 상태를 보고하고 제어됩니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 스마트폰으로 켜는 에어컨, 공장 설비 예지보전 센서, 스마트 워치</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">5G / 6G</span>
+            <span class="term-ko">차세대 이동통신</span>
+          </div>
+          <p class="term-full">5th / 6th Generation Mobile Network</p>
+          <p class="def-body">초고속·초저지연·초연결을 구현하는 무선 통신 규격입니다. 5G가 자율주행과 스마트 팩토리의 기반을 열었다면, 6G는 저궤도 위성 통신과 AI 기반 네트워크 자동화를 결합합니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 실시간 원격 수술, 지연 없는 클라우드 게임, 자율주행차 V2X 통신</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">API</span>
+            <span class="term-ko">응용 프로그래밍 인터페이스</span>
+          </div>
+          <p class="term-full">Application Programming Interface</p>
+          <p class="def-body">서로 다른 소프트웨어가 데이터와 기능을 주고받는 표준 통로입니다. 식당의 주문서처럼, 한 앱이 다른 서비스의 기능을 직접 만들지 않고도 안전하게 불러다 쓸 수 있게 합니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 배달 앱 속 지도 표시, 쇼핑몰의 간편결제·오픈뱅킹 연동</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Open API</span>
+            <span class="term-ko">오픈 API(개방형 인터페이스)</span>
+          </div>
+          <p class="term-full">Open Application Programming Interface</p>
+          <p class="def-body">공공기관이나 기업이 보유한 데이터와 기능을 외부 개발자가 자유롭게 연동해 새 서비스를 만들 수 있도록 공개한 API입니다. 플랫폼 생태계 확장의 핵심 수단입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 공공데이터포털 버스 도착 정보, 은행 오픈뱅킹 계좌 조회 API</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">IPv6</span>
+            <span class="term-ko">차세대 인터넷 주소 체계</span>
+          </div>
+          <p class="term-full">Internet Protocol version 6</p>
+          <p class="def-body">기존 IPv4 주소(약 43억 개)가 고갈됨에 따라 도입된 128비트 주소 체계입니다. 사실상 무한대에 가까운 주소를 제공해 수백억 대의 IoT 기기에 각각 고유 주소를 배정할 수 있습니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 통신사 모바일망, 대규모 스마트홈·산업용 센서 네트워크</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">DNS</span>
+            <span class="term-ko">도메인 네임 시스템</span>
+          </div>
+          <p class="term-full">Domain Name System</p>
+          <p class="def-body">사람이 읽기 쉬운 영문 주소(예: google.com)를 컴퓨터가 찾는 숫자 IP 주소로 바꿔 주는 인터넷의 전화번호부입니다. 브라우저에 주소를 입력할 때마다 가장 먼저 동작합니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 웹사이트 접속, 기업 이메일 서버 연결, 콘텐츠 전송망 라우팅</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">CDN</span>
+            <span class="term-ko">콘텐츠 전송 네트워크</span>
+          </div>
+          <p class="term-full">Content Delivery Network</p>
+          <p class="def-body">전 세계 주요 거점에 캐시 서버를 분산 배치해 사용자와 가장 가까운 서버에서 영상·이미지·웹페이지를 빠르게 전달하는 기술입니다. 접속 지연과 트래픽 폭주를 막아 줍니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 넷플릭스·유튜브 고화질 스트리밍, 글로벌 쇼핑몰 이미지 로딩</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">VPN</span>
+            <span class="term-ko">가상 사설망</span>
+          </div>
+          <p class="term-full">Virtual Private Network</p>
+          <p class="def-body">공용 인터넷망 위에 암호화된 전용 터널을 만들어 외부에서도 사내망처럼 안전하게 데이터를 주고받게 하는 기술입니다. 최근에는 제로 트러스트 기반 ZTNA로 진화하고 있습니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 재택근무자의 기업 내부망 접속, 공용 와이파이 통신 암호화</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Wi-Fi 7</span>
+            <span class="term-ko">차세대 초고속 와이파이</span>
+          </div>
+          <p class="term-full">Wireless Fidelity 7 (IEEE 802.11be)</p>
+          <p class="def-body">여러 주파수 대역을 동시에 묶어 전송(MLO)함으로써 기존 대비 수배 빠른 속도와 극도로 낮은 지연을 구현하는 최신 무선랜 표준입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 8K 무선 영상 스트리밍, AR/VR 헤드셋, 스마트 오피스 무선망</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Mesh Network</span>
+            <span class="term-ko">메시 네트워크</span>
+          </div>
+          <p class="term-full">Mesh Network Topology</p>
+          <p class="def-body">여러 무선 노드(공유기·센서)가 그물망처럼 서로 직접 연결되어 데이터를 중계하는 구조입니다. 한 지점에 장애가 생겨도 다른 경로로 우회해 넓은 공간에서 끊김 없는 연결을 유지합니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 대형 주택·물류창고 사각지대 없는 와이파이, 스마트 가로등 센서망</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">MQTT</span>
+            <span class="term-ko">경량 IoT 메시징 프로토콜</span>
+          </div>
+          <p class="term-full">Message Queuing Telemetry Transport</p>
+          <p class="def-body">전력과 대역폭이 제한된 IoT 센서가 최소한의 데이터량으로 서버와 안정적으로 메시지를 주고받도록 설계된 발행·구독(Pub/Sub) 방식의 경량 통신 규격입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 공장 온도·진동 센서 실시간 수집, 스마트홈 기기 상태 알림</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">WebRTC</span>
+            <span class="term-ko">웹 실시간 통신</span>
+          </div>
+          <p class="term-full">Web Real-Time Communication</p>
+          <p class="def-body">별도 프로그램 설치 없이 웹 브라우저 간에 음성·영상·파일을 실시간 P2P 방식으로 주고받게 해 주는 오픈 표준 기술입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 구글 미트 등 브라우저 화상회의, 원격 화면 공유, 온라인 실시간 강의</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">LEO Satellite</span>
+            <span class="term-ko">저궤도 위성통신</span>
+          </div>
+          <p class="term-full">Low Earth Orbit Satellite Communication</p>
+          <p class="def-body">고도 300~1,200km 상공의 수천 개 소형 위성을 통해 산간·해상·항공기 등 지상 기지국이 없는 지역에도 고속·저지연 인터넷을 제공하는 통신 인프라입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 스타링크(Starlink) 기내·선박 인터넷, 재난 지역 비상 통신망</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: AI & Data (Table #2) -->
+    <section id="sec-ai" class="sec-s">
+      <h2>AI · 데이터 · 거버넌스 (20)</h2>
+      <p class="sec-lead">생성형 AI·소버린 AI·피지컬 AI 같은 최신 지능화 기술과, 데이터 사일로·레이크하우스·거버넌스 등 기업 데이터 관리의 핵심 20개 용어를 모았습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>용어 · 원어 풀이</th>
+              <th>핵심 의미</th>
+              <th>활용 예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">인공지능</span>
+                <span class="t-code">AI</span>
+                <span class="t-full">Artificial Intelligence</span>
+              </td>
+              <td>학습·추론·인식·판단 등 인간의 지능적 작업을 소프트웨어와 컴퓨터로 구현하는 기술 전반을 뜻합니다.</td>
+              <td class="col-ex">음성 비서, 맞춤형 콘텐츠 추천 알고리즘, 의료 영상 판독</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">머신러닝 · 딥러닝</span>
+                <span class="t-code">ML / DL</span>
+                <span class="t-full">Machine Learning / Deep Learning</span>
+              </td>
+              <td>사람이 규칙을 일일이 짜지 않고 데이터에서 패턴을 스스로 학습하는 방식(ML)과, 다층 인공신경망으로 이미지·음성·언어 같은 복잡한 데이터를 처리하는 기법(DL)입니다.</td>
+              <td class="col-ex">스팸 메일 필터링, 실시간 음성 번역, 제조 불량 비전 검사</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">생성형 AI · 거대언어모델</span>
+                <span class="t-code">GenAI / LLM</span>
+                <span class="t-full">Generative AI / Large Language Model</span>
+              </td>
+              <td>방대한 텍스트·이미지·코드 데이터를 학습해 새로운 글·그림·영상을 만들어 내는 모델입니다. LLM은 그중 언어 이해와 생성에 특화된 대형 모델입니다.</td>
+              <td class="col-ex">문서 요약, 코드 작성, 보고서 초안 생성, 이미지·영상 제작</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">AI 에이전트</span>
+                <span class="t-code">AI Agent</span>
+                <span class="t-full">Autonomous Artificial Intelligence Agent</span>
+              </td>
+              <td>질문에 답하는 수준을 넘어 목표를 스스로 쪼개고 웹 검색·캘린더·이메일·외부 API 같은 도구를 직접 실행해 과업을 끝내는 자율형 AI입니다.</td>
+              <td class="col-ex">일정 조율 자동화, 항공권 비교·예약 보조, 자율 코딩 에이전트</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">소버린 AI(주권 AI)</span>
+                <span class="t-code">Sovereign AI</span>
+                <span class="t-full">Sovereign Artificial Intelligence</span>
+              </td>
+              <td>특정 국가나 기업이 해외 빅테크에 종속되지 않고 자국의 데이터·언어·문화·법규와 자체 컴퓨팅 인프라를 기반으로 독자적인 AI 모델과 생태계를 구축·통제하는 역량입니다.</td>
+              <td class="col-ex">국가별 한국어·법률 특화 공공 AI 구축, 국방·금융 전용 독자 AI 인프라</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">데이터 사일로</span>
+                <span class="t-code">Data Silos</span>
+                <span class="t-full">Data Silos</span>
+              </td>
+              <td>부서나 시스템별로 데이터가 곡물 저장고(Silo)처럼 따로 갇혀 공유되지 않아, 기업 전체 데이터의 일관성과 정합성이 깨지고 통합 분석·AI 활용을 가로막는 현상입니다.</td>
+              <td class="col-ex">영업팀과 마케팅팀이 각각 다른 고객 정보를 보유해 중복 연락·오류 발생</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">검색 증강 생성</span>
+                <span class="t-code">RAG</span>
+                <span class="t-full">Retrieval-Augmented Generation</span>
+              </td>
+              <td>AI가 답을 만들기 직전에 최신 웹 정보나 사내 문서를 검색해 근거로 참고하는 기법입니다. 사실과 다른 말을 지어내는 환각(Hallucination)을 줄이는 핵심 기술입니다.</td>
+              <td class="col-ex">사내 규정 챗봇, 법률·의료·재무 문서 근거 기반 질의응답 시스템</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">온디바이스 AI</span>
+                <span class="t-code">On-Device AI</span>
+                <span class="t-full">On-Device Artificial Intelligence</span>
+              </td>
+              <td>외부 클라우드 서버로 데이터를 보내지 않고 스마트폰·노트북 내부의 전용 칩(NPU)에서 직접 AI를 실행하는 방식입니다. 오프라인 동작과 개인정보 보호에 유리합니다.</td>
+              <td class="col-ex">실시간 통화 번역, 인터넷 없는 환경의 사진 편집·녹음 요약</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">빅데이터</span>
+                <span class="t-code">Big Data</span>
+                <span class="t-full">Large-Scale Structured &amp; Unstructured Data</span>
+              </td>
+              <td>기존 방식으로는 저장·분석하기 어려울 만큼 규모가 크고(Volume), 빠르게 쏟아지며(Velocity), 영상·로그 등 형태가 다양한(Variety) 데이터 집합입니다.</td>
+              <td class="col-ex">소비자 구매 패턴 분석, 도시 교통량 예측, 금융 이상 거래 탐지</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">데이터 레이크 · 레이크하우스</span>
+                <span class="t-code">Data Lakehouse</span>
+                <span class="t-full">Data Lake / Data Lakehouse</span>
+              </td>
+              <td>정형·비정형 원시 데이터를 그대로 모아두는 데이터 레이크와, 정제된 분석용 창고(데이터 웨어하우스)의 장점을 결합해 데이터 사일로를 해소하는 통합 저장 아키텍처입니다.</td>
+              <td class="col-ex">전사 로그·영상·매출 데이터를 한곳에 통합해 BI와 AI 학습에 동시 활용</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">데이터 추출·변환·적재</span>
+                <span class="t-code">ETL / ELT</span>
+                <span class="t-full">Extract, Transform, Load / Extract, Load, Transform</span>
+              </td>
+              <td>여러 시스템에 흩어진 데이터를 뽑아(Extract) 형식에 맞게 정제·가공(Transform)한 뒤 분석 저장소에 넣는(Load) 데이터 파이프라인 핵심 공정입니다.</td>
+              <td class="col-ex">쇼핑몰 주문·결제·배송 로그를 매일 밤 분석 DB로 자동 통합</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">데이터 거버넌스</span>
+                <span class="t-code">Data Governance</span>
+                <span class="t-full">Data Governance</span>
+              </td>
+              <td>조직 내 데이터의 품질·보안·접근 권한·법적 규제 준수 기준을 전사적으로 수립하고 관리하는 체계입니다. 데이터 사일로 방지와 신뢰할 수 있는 AI 구축의 전제 조건입니다.</td>
+              <td class="col-ex">개인정보 비식별화 표준 수립, 부서별 데이터 표준 용어·품질 관리</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">파인튜닝(미세조정)</span>
+                <span class="t-code">Fine-Tuning</span>
+                <span class="t-full">Model Fine-Tuning</span>
+              </td>
+              <td>이미 방대한 데이터로 사전 학습된 범용 AI 모델에 특정 산업·기업의 전문 데이터를 추가로 학습시켜 맞춤형 성능과 어조를 끌어올리는 기법입니다.</td>
+              <td class="col-ex">금융 약관·의료 판독·사내 코딩 스타일에 특화된 전용 LLM 제작</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">프롬프트 엔지니어링</span>
+                <span class="t-code">Prompt Engineering</span>
+                <span class="t-full">Prompt Engineering</span>
+              </td>
+              <td>생성형 AI로부터 가장 정확하고 원하는 형식의 결과를 얻기 위해 역할·맥락·제약조건·예시를 구조화해 질문(지시문)을 설계하고 최적화하는 기술입니다.</td>
+              <td class="col-ex">고객 상담 자동 분류 프롬프트 설계, 보고서 양식 고정 템플릿</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">AI 환각 현상</span>
+                <span class="t-code">Hallucination</span>
+                <span class="t-full">AI Hallucination</span>
+              </td>
+              <td>생성형 AI가 사실이 아니거나 존재하지 않는 출처·수치를 마치 맞는 정보인 것처럼 그럴듯하게 지어내는 현상입니다. RAG와 출처 검증으로 완화합니다.</td>
+              <td class="col-ex">존재하지 않는 판례·논문 인용 생성, 잘못된 통계 수치 답변</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">멀티모달 AI</span>
+                <span class="t-code">Multimodal AI</span>
+                <span class="t-full">Multimodal Artificial Intelligence</span>
+              </td>
+              <td>텍스트만 다루는 기존 모델을 넘어 이미지·음성·영상·코드·센서 데이터 등 여러 형태의 입력을 동시에 이해하고 통합적으로 결과를 생성하는 AI 기술입니다.</td>
+              <td class="col-ex">고장 난 기계 사진을 찍어 보여 주면 음성으로 수리 방법을 안내하는 AI</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">벡터 데이터베이스</span>
+                <span class="t-code">Vector DB</span>
+                <span class="t-full">Vector Database</span>
+              </td>
+              <td>문서·이미지·음성을 AI가 이해하는 수치 배열(임베딩 벡터)로 변환해 저장하고, 키워드 일치가 아닌 &#x27;의미적 유사도&#x27;로 초고속 검색을 수행하는 전용 데이터베이스입니다.</td>
+              <td class="col-ex">RAG 기반 사내 문서 의미 검색, 유사 이미지·상품 추천 엔진</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">AI 모델 운영 자동화</span>
+                <span class="t-code">MLOps / LLMOps</span>
+                <span class="t-full">Machine Learning / Large Language Model Operations</span>
+              </td>
+              <td>AI 모델의 데이터 준비·학습·평가·배포·성능 저하 모니터링까지 전 생애주기를 자동화해 실무 서비스에서 안정적으로 운영하는 체계입니다.</td>
+              <td class="col-ex">실시간 추천 모델 자동 재학습, LLM 응답 품질·비용·환각 상시 감시</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">합성 데이터</span>
+                <span class="t-code">Synthetic Data</span>
+                <span class="t-full">Synthetic Data</span>
+              </td>
+              <td>현실에서 수집하기 어렵거나 개인정보 보호 규제가 까다로운 데이터를 대신해, AI 시뮬레이션으로 통계적 특성을 유지하며 인공적으로 생성한 학습용 데이터입니다.</td>
+              <td class="col-ex">자율주행 악천후 사고 시나리오 학습, 개인정보 없는 의료·금융 AI 학습</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">피지컬 AI</span>
+                <span class="t-code">Physical AI</span>
+                <span class="t-full">Physical Artificial Intelligence</span>
+              </td>
+              <td>화면 속 텍스트 생성을 넘어 물리적 법칙을 이해하고 휴머노이드 로봇·자율주행차·드론 같은 실물 하드웨어를 직접 제어해 현실 세계에서 행동하는 차세대 AI입니다.</td>
+              <td class="col-ex">물류 창고·제조 공장의 휴머노이드 로봇, 자율주행 로보택시</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Cloud & Dev (2-col open grid) -->
+    <section id="sec-cloud" class="sec-s">
+      <h2>클라우드 · 컴퓨팅 · 개발 (14)</h2>
+      <p class="sec-lead">현대 디지털 서비스를 구축·배포·확장하는 클라우드 아키텍처와 개발 자동화 용어입니다.</p>
+      <div class="def-grid">
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Cloud</span>
+            <span class="term-ko">클라우드 컴퓨팅</span>
+          </div>
+          <p class="term-full">Cloud Computing</p>
+          <p class="def-body">고가의 서버를 직접 사서 관리하지 않고, 인터넷으로 필요한 만큼의 연산 능력·저장 공간·소프트웨어를 빌려 쓰는 방식입니다. 트래픽이 급증할 때 즉시 규모를 늘릴 수 있습니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 기업 ERP 운영, 온라인 쇼핑몰 트래픽 자동 확장, 협업 스토리지</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">SaaS / PaaS / IaaS</span>
+            <span class="term-ko">클라우드 서비스 모델</span>
+          </div>
+          <p class="term-full">Software / Platform / Infrastructure as a Service</p>
+          <p class="def-body">완성된 앱을 웹으로 구독하는 SaaS, 개발·실행 플랫폼을 제공하는 PaaS, 가상 서버와 스토리지 인프라 자체를 빌려주는 IaaS의 3단계로 나뉩니다.</p>
+          <p class="def-ex"><strong>사례:</strong> SaaS(Google Workspace·Salesforce), IaaS(GCP·AWS 가상 서버)</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Edge Computing</span>
+            <span class="term-ko">엣지 컴퓨팅</span>
+          </div>
+          <p class="term-full">Edge Computing</p>
+          <p class="def-body">IoT 기기가 만든 데이터를 먼 중앙 클라우드로 보내지 않고, 기기 자체나 가까운 기지국(가장자리·Edge)에서 즉시 처리하는 기술입니다. 초저지연이 필요한 현장에 필수입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 자율주행차 실시간 장애물 판단, 스마트 공장 불량품 즉시 검출</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Digital Twin</span>
+            <span class="term-ko">디지털 트윈</span>
+          </div>
+          <p class="term-full">Digital Twin (Virtual Replica of Physical Assets)</p>
+          <p class="def-body">현실 세계의 공장·건물·도시·인체를 가상 공간에 똑같이 복제하고 IoT 센서 데이터를 실시간 연동해, 고장 예측이나 공정 최적화를 미리 시험해 보는 기술입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 스마트 팩토리 설비 시뮬레이션, 도시 홍수·교통 예측 모델</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Quantum Computing</span>
+            <span class="term-ko">양자 컴퓨팅</span>
+          </div>
+          <p class="term-full">Quantum Computing</p>
+          <p class="def-body">0 또는 1만 표현하는 기존 비트 대신 0과 1의 중첩 상태를 쓰는 큐비트(Qubit)를 활용합니다. 신약 분자 시뮬레이션, 물류 최적화, 차세대 암호 연구 등 초고난도 계산에 쓰입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 배터리 신소재 탐색, 금융 포트폴리오 최적화, 양자내성암호 연구</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Container / K8s</span>
+            <span class="term-ko">컨테이너 · 쿠버네티스</span>
+          </div>
+          <p class="term-full">Container &amp; Kubernetes (K8s)</p>
+          <p class="def-body">애플리케이션과 실행에 필요한 설정을 화물 컨테이너처럼 하나로 묶어 어느 서버에서나 똑같이 실행되게 하고, 수많은 컨테이너를 자동 배포·복구·확장(K8s)하는 기술입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> Docker 패키징, 대규모 온라인 서비스 무중단 배포</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">MSA</span>
+            <span class="term-ko">마이크로서비스 아키텍처</span>
+          </div>
+          <p class="term-full">Microservices Architecture</p>
+          <p class="def-body">거대한 하나의 소프트웨어(모놀리식)를 결제·회원·배송 등 독립된 작은 서비스 단위로 쪼개 개발·배포하는 설계 방식입니다. 일부 장애가 전체 마비로 번지지 않습니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 대형 이커머스·배달 플랫폼의 기능별 독립 업데이트</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Serverless</span>
+            <span class="term-ko">서버리스 컴퓨팅</span>
+          </div>
+          <p class="term-full">Serverless Computing (FaaS)</p>
+          <p class="def-body">개발자가 서버를 직접 띄우거나 관리하지 않고 코드 함수만 올리면, 요청이 들어올 때만 클라우드가 자동으로 실행하고 쓴 시간만큼만 과금하는 방식입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 이미지 업로드 시 자동 썸네일 생성, 이벤트 기반 알림 발송</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">DevOps</span>
+            <span class="term-ko">데브옵스</span>
+          </div>
+          <p class="term-full">Development and Operations</p>
+          <p class="def-body">소프트웨어 개발(Dev)과 시스템 운영(Ops) 조직의 벽을 허물어 자동화된 파이프라인으로 서비스를 더 빠르고 안정적으로 출시·개선하는 문화와 기술 체계입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 하루 수십 회 무중단 기능 배포, 장애 자동 모니터링 및 복구</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">CI / CD</span>
+            <span class="term-ko">지속적 통합 · 지속적 배포</span>
+          </div>
+          <p class="term-full">Continuous Integration / Continuous Delivery</p>
+          <p class="def-body">개발자가 코드를 수정할 때마다 자동으로 빌드·테스트해 병합하고(CI), 검증을 통과한 코드를 실제 서비스 서버에 자동 배포(CD)하는 개발 자동화 파이프라인입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> GitHub Actions 기반 자동 테스트·배포, 앱 버그 신속 패치</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Multi / Hybrid Cloud</span>
+            <span class="term-ko">멀티 · 하이브리드 클라우드</span>
+          </div>
+          <p class="term-full">Multi-Cloud &amp; Hybrid Cloud</p>
+          <p class="def-body">특정 클라우드 업체 종속을 피하기 위해 GCP·AWS·Azure 등 2곳 이상을 함께 쓰는 멀티 클라우드와, 사내 서버(온프레미스)와 퍼블릭 클라우드를 결합하는 하이브리드 전략입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 금융권 핵심 원장은 사내 서버, 대고객 AI 서비스는 퍼블릭 클라우드 운영</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">IaC</span>
+            <span class="term-ko">코드형 인프라</span>
+          </div>
+          <p class="term-full">Infrastructure as Code</p>
+          <p class="def-body">서버·네트워크·방화벽 같은 IT 인프라를 수동 클릭으로 설정하지 않고 코드 파일로 작성해 버전 관리하고 자동 생성·복제하는 기술입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> Terraform으로 테스트·운영 클라우드 환경 1분 만에 동일 구축</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Virtualization</span>
+            <span class="term-ko">가상화 · 하이퍼바이저</span>
+          </div>
+          <p class="term-full">Server Virtualization &amp; Hypervisor</p>
+          <p class="def-body">물리적 컴퓨터 1대의 CPU·메모리 자원을 하이퍼바이저 소프트웨어로 논리적으로 쪼개 여러 대의 독립된 가상머신(VM)처럼 운영하는 클라우드의 기반 기술입니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 데이터센터 서버 자원 효율화, 사내 가상 데스크톱(VDI) 망분리</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Wasm</span>
+            <span class="term-ko">웹 어셈블리</span>
+          </div>
+          <p class="term-full">WebAssembly</p>
+          <p class="def-body">웹 브라우저 안에서 설치형 네이티브 프로그램에 가까운 고속 연산을 안전하게 실행할 수 있게 해 주는 이진 코드 표준입니다. C++·Rust 등으로 짠 고성능 앱을 웹에서 돌립니다.</p>
+          <p class="def-ex"><strong>사례:</strong> 브라우저 기반 영상·디자인 편집기(Figma), 웹 3D CAD 뷰어</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Information Security (2-col open grid) -->
+    <section id="sec-sec" class="sec-s">
+      <h2>정보보안 · 개인정보 · 신뢰 (18)</h2>
+      <p class="sec-lead">제로 트러스트와 패스키, 보안관제(SIEM·SOAR·SOC), 엔드포인트 방어(EDR/XDR), 양자내성암호(PQC), ISMS-P까지 실무 필수 정보보안 18개 용어입니다.</p>
+      <div class="def-grid">
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Zero Trust</span>
+            <span class="term-ko">제로 트러스트</span>
+          </div>
+          <p class="term-full">Zero Trust Security Architecture</p>
+          <p class="def-body">&quot;아무도 믿지 말고 항상 검증하라&quot;는 보안 원칙입니다. 사내망 내부 접속이라도 사용자 신원·기기 상태·최소 권한을 매 요청마다 확인합니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 원격 근무자 사내 시스템 접근 제어, 클라우드 권한 분리</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Passkey</span>
+            <span class="term-ko">패스키</span>
+          </div>
+          <p class="term-full">FIDO2 / WebAuthn Passkey</p>
+          <p class="def-body">외워야 하는 비밀번호 대신 스마트폰의 지문·얼굴 인식과 공개키 암호화로 로그인하는 표준 기술입니다. 가짜 사이트에 속아도 인증 정보가 유출되지 않습니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 피싱 차단 로그인, 주요 포털·금융 앱 비밀번호 없는 인증</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">MFA</span>
+            <span class="term-ko">다중 요소 인증</span>
+          </div>
+          <p class="term-full">Multi-Factor Authentication</p>
+          <p class="def-body">비밀번호(지식) 외에 스마트폰 OTP·보안키(소유)나 지문·안면인식(생체) 등 서로 다른 2가지 이상의 인증 수단을 조합해 계정 탈취를 막는 필수 보안 방식입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 기업 이메일 로그인 시 비밀번호 + 모바일 푸시 승인, 금융 OTP</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">IAM</span>
+            <span class="term-ko">계정 및 접근 권한 관리</span>
+          </div>
+          <p class="term-full">Identity and Access Management</p>
+          <p class="def-body">조직 내 모든 임직원·외부 협력사·시스템 계정의 신원을 관리하고, 업무에 꼭 필요한 최소한의 데이터와 클라우드 자원만 접근하도록 통제하는 보안 프레임워크입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 입·퇴사자 사내 시스템 계정 자동 발급·회수, 클라우드 관리자 권한 분리</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">SIEM</span>
+            <span class="term-ko">보안 정보 및 이벤트 관리</span>
+          </div>
+          <p class="term-full">Security Information and Event Management</p>
+          <p class="def-body">서버·방화벽·클라우드·PC에서 발생하는 방대한 보안 로그를 한곳에 모아 실시간 상관 분석하고, 해킹 징후나 이상 행위를 즉시 탐지·경보하는 통합 보안 플랫폼입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 새벽 시간대 해외 IP 대량 파일 다운로드 탐지 및 관제 경보</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">SOAR</span>
+            <span class="term-ko">보안 오케스트레이션·자동 대응</span>
+          </div>
+          <p class="term-full">Security Orchestration, Automation, and Response</p>
+          <p class="def-body">SIEM 등이 탐지한 보안 경보에 대해 악성 IP 차단, 감염 PC 격리, 티켓 발행 같은 반복 대응 절차를 미리 정한 시나리오(플레이북)대로 자동 실행하는 기술입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 피싱 메일 신고 접수 시 수초 내 전사 메일함 일괄 회수·발신지 차단</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">EDR / XDR</span>
+            <span class="term-ko">엔드포인트·확장 탐지 및 대응</span>
+          </div>
+          <p class="term-full">Endpoint / Extended Detection and Response</p>
+          <p class="def-body">기존 백신이 놓치는 신종 악성코드와 랜섬웨어의 행위를 PC·서버 단말(EDR) 및 네트워크·클라우드 전반(XDR)에서 실시간 추적해 자동 격리·치료하는 보안 솔루션입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 랜섬웨어 암호화 행위 즉시 탐지 후 감염 노트북 네트워크 자동 격리</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">SOC</span>
+            <span class="term-ko">보안 관제 센터</span>
+          </div>
+          <p class="term-full">Security Operations Center</p>
+          <p class="def-body">기업과 기관의 IT 인프라를 365일 24시간 모니터링하며 사이버 공격을 실시간 탐지·분석·차단하고 침해 사고 복구를 총괄하는 전담 보안 조직 및 관제 체계입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 금융사·대기업 24시간 사이버 위협 관제실, AI 기반 침해 사고 분석</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">WAF</span>
+            <span class="term-ko">웹 애플리케이션 방화벽</span>
+          </div>
+          <p class="term-full">Web Application Firewall</p>
+          <p class="def-body">일반 네트워크 방화벽이 막지 못하는 웹 서비스 취약점 공격(SQL 인젝션, 크로스사이트 스크립팅 등)을 HTTP/HTTPS 트래픽 단계에서 정밀 분석해 차단하는 전용 방화벽입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 쇼핑몰·공공 포털 로그인 및 게시판 해킹 시도 실시간 차단</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">DDoS</span>
+            <span class="term-ko">분산 서비스 거부 공격</span>
+          </div>
+          <p class="term-full">Distributed Denial of Service</p>
+          <p class="def-body">악성코드에 감염된 수많은 좀비 PC·IoT 기기(봇넷)를 동원해 특정 서버에 감당할 수 없는 트래픽을 동시에 쏟아부어 정상 서비스를 마비시키는 사이버 공격입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 금융·게임·공공 웹사이트 접속 마비 공격 및 CDN·클라우드 트래픽 분산 방어</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">TLS / SSL</span>
+            <span class="term-ko">전송 계층 보안 암호화</span>
+          </div>
+          <p class="term-full">Transport Layer Security / Secure Sockets Layer</p>
+          <p class="def-body">웹 브라우저와 서버 사이를 오가는 로그인 정보·결제 데이터를 암호화해 중간 도청과 변조를 막는 표준 보안 프로토콜입니다. 주소창의 HTTPS 자물쇠로 확인합니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 온라인 쇼핑 결제 구간 암호화, API 서버 간 안전 통신</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">PKI</span>
+            <span class="term-ko">공개키 기반 구조</span>
+          </div>
+          <p class="term-full">Public Key Infrastructure</p>
+          <p class="def-body">공개키와 개인키 한 쌍을 이용한 비대면 암호화와 전자서명, 그리고 이를 보증하는 인증기관(CA)의 디지털 인증서 발급·폐기 체계를 통칭하는 인터넷 신뢰의 근간입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 웹사이트 HTTPS 인증서, 공동·금융인증서, 패스키 공개키 검증</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">PQC</span>
+            <span class="term-ko">양자내성암호</span>
+          </div>
+          <p class="term-full">Post-Quantum Cryptography</p>
+          <p class="def-body">미래의 고성능 양자 컴퓨터가 현재의 RSA·ECC 암호 체계를 해독할 위험에 대비해, 양자 컴퓨터로도 풀기 어려운 복잡한 수학 문제(격자 기반 등)로 설계한 차세대 암호 표준입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 국방·금융·통신망의 장기 기밀 데이터 보호, NIST 표준 양자내성암호 전환</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">DLP</span>
+            <span class="term-ko">데이터 유출 방지</span>
+          </div>
+          <p class="term-full">Data Loss Prevention</p>
+          <p class="def-body">고객 개인정보·설계 도면·재무 자료 같은 기업 핵심 기밀이 이메일, USB, 메신저, 외부 생성형 AI 입력창 등을 통해 무단 반출되지 않도록 탐지·차단하는 보안 기술입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 주민등록번호 포함 파일 외부 메일 첨부 자동 차단, 사내 소스코드 유출 감시</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">DevSecOps</span>
+            <span class="term-ko">데브섹옵스(보안 내재화 개발)</span>
+          </div>
+          <p class="term-full">Development, Security, and Operations</p>
+          <p class="def-body">서비스 개발이 끝난 뒤 보안을 점검하던 관행에서 벗어나, 기획·코딩·빌드·배포(CI/CD) 전 단계에 자동 보안 취약점 검사를 녹여 넣는 현대적 보안 개발 문화입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 코드 커밋 시 오픈소스 취약점·비밀키 노출 자동 스캔 및 배포 차단</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">ISMS-P</span>
+            <span class="term-ko">정보보호·개인정보보호 관리체계</span>
+          </div>
+          <p class="term-full">Information Security &amp; Personal Information Management System</p>
+          <p class="def-body">한국에서 기업·기관이 정보 자산과 고객 개인정보를 안전하게 보호하기 위한 관리적·기술적·물리적 보호 조치를 종합적으로 갖추었는지 심사해 부여하는 국가 공인 인증입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 국내 주요 플랫폼·쇼핑몰·핀테크·병원 정보보호 수준 법적 인증</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Blockchain</span>
+            <span class="term-ko">블록체인</span>
+          </div>
+          <p class="term-full">Distributed Ledger Technology (Blockchain)</p>
+          <p class="def-body">거래·계약 기록을 중앙 서버 한 곳에 두지 않고 여러 참여자 컴퓨터(노드)에 암호화해 분산 저장하는 기술입니다. 사후 위·변조가 극도로 어렵습니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 가상자산 결제망, 식품·의약품 공급망 이력 추적, 디지털 증명서</p>
+        </article>
+        <article class="def-item">
+          <div class="def-head">
+            <span class="term-code">Phishing / Ransomware</span>
+            <span class="term-ko">피싱 · 랜섬웨어</span>
+          </div>
+          <p class="term-full">Phishing &amp; Ransomware Cyberattack</p>
+          <p class="def-body">기관·지인을 사칭해 계정이나 금융 정보를 빼내는 공격(피싱)과, 피해자의 파일을 암호화해 잠근 뒤 복구 대가로 금전을 요구하는 악성코드(랜섬웨어)입니다.</p>
+          <p class="def-ex"><strong>실무 포인트:</strong> 택배·공공기관 사칭 문자 링크, 기업 서버 파일 암호화 협박</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Economy, Business & Industry (Table #3) -->
+    <section id="sec-biz" class="sec-s">
+      <h2>경제 · 경영 · 산업 테크 (18)</h2>
+      <p class="sec-lead">IT 기술이 실제 기업의 재무·생산·물류·고객 관리와 금융·ESG·부동산 산업에 결합될 때 쓰이는 핵심 경영·산업 용어 18가지입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>용어 · 원어 풀이</th>
+              <th>핵심 의미</th>
+              <th>산업·경영 활용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">디지털 전환 · AI 전환</span>
+                <span class="t-code">DX / AX</span>
+                <span class="t-full">Digital Transformation / AI Transformation</span>
+              </td>
+              <td>기업의 업무 방식과 수익 모델을 디지털 기술로 재설계하는 DX에서 나아가, 의사결정과 핵심 공정을 AI 중심으로 근본 재편하는 AX 단계를 뜻합니다.</td>
+              <td class="col-ex">전사 생성형 AI 업무 보조, 제조 공정 AI 품질검사, 데이터 기반 경영</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">핀테크</span>
+                <span class="t-code">FinTech</span>
+                <span class="t-full">Financial Technology</span>
+              </td>
+              <td>금융(Finance)과 기술(Technology)의 결합입니다. 모바일·데이터·API를 활용해 결제·송금·대출·자산관리·보험 등 전통 금융 서비스를 혁신하는 산업 분야입니다.</td>
+              <td class="col-ex">간편결제, 인터넷전문은행, AI 로보어드바이저, 소액 해외송금</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">전사적 자원관리</span>
+                <span class="t-code">ERP</span>
+                <span class="t-full">Enterprise Resource Planning</span>
+              </td>
+              <td>기업의 회계·인사·생산·구매·물류 데이터를 하나의 통합 시스템에서 실시간 관리해 부서 간 데이터 사일로를 없애고 경영 의사결정을 돕는 핵심 경영 소프트웨어입니다.</td>
+              <td class="col-ex">월마감·재무제표 자동화, 전사 예산·원가 통제, 통합 재고 관리</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">고객 관계 관리</span>
+                <span class="t-code">CRM</span>
+                <span class="t-full">Customer Relationship Management</span>
+              </td>
+              <td>고객의 구매 이력·상담 기록·행동 데이터를 체계적으로 수집·분석해 맞춤형 마케팅을 실행하고 재구매율과 고객 생애가치(LTV)를 높이는 경영 시스템입니다.</td>
+              <td class="col-ex">VIP 이탈 예측 쿠폰 발송, B2B 영업 파이프라인 관리, 개인화 추천</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">공급망 관리</span>
+                <span class="t-code">SCM</span>
+                <span class="t-full">Supply Chain Management</span>
+              </td>
+              <td>원자재 조달부터 공장 생산, 창고 보관, 최종 소비자 배송까지 전 과정을 데이터로 연결해 재고 비용을 낮추고 납기와 물류 리스크를 최적화하는 기술입니다.</td>
+              <td class="col-ex">글로벌 부품 수급 실시간 추적, AI 수요 예측 발주, 물류 경로 최적화</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">로봇 프로세스 자동화</span>
+                <span class="t-code">RPA</span>
+                <span class="t-full">Robotic Process Automation</span>
+              </td>
+              <td>사람이 반복하던 전표 입력·세금계산서 대조·정산 보고서 작성 같은 규칙 기반 사무 업무를 소프트웨어 로봇이 24시간 대신 처리하는 자동화 기술입니다.</td>
+              <td class="col-ex">금융권 대출 서류 심사 보조, 회계 전표 자동 기표, 주문서 취합</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">중앙은행 디지털화폐</span>
+                <span class="t-code">CBDC</span>
+                <span class="t-full">Central Bank Digital Currency</span>
+              </td>
+              <td>민간 가상자산과 달리 국가 중앙은행이 직접 발행·보증하는 법정 디지털 화폐입니다. 결제 효율을 높이고 정책 자금을 투명하게 집행하는 차세대 화폐 인프라로 실증 중입니다.</td>
+              <td class="col-ex">국가 간 무역 결제 단축, 바우처·보조금 조건부 투명 집행</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">스마트 팩토리</span>
+                <span class="t-code">Smart Factory</span>
+                <span class="t-full">Smart Manufacturing Facility</span>
+              </td>
+              <td>IoT 센서·산업용 로봇·AI·디지털 트윈을 제조 공장에 결합해, 설비가 스스로 데이터를 분석하고 고장 예지보전과 다품종 유연 생산을 수행하는 지능형 공장입니다.</td>
+              <td class="col-ex">무인 물류 로봇(AMR), 실시간 공정 불량 자동 검출, 설비 예지보전</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">제조실행시스템</span>
+                <span class="t-code">MES</span>
+                <span class="t-full">Manufacturing Execution System</span>
+              </td>
+              <td>ERP가 세운 생산 계획을 실제 공장 현장의 작업 지시로 연결해, 실시간 설비 가동률·불량률·작업 실적·품질 이력을 추적·제어하는 현장 중심 소프트웨어입니다.</td>
+              <td class="col-ex">반도체·배터리 라인 실시간 수율 관리, 로트(Lot)별 불량 원인 추적</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">제품수명주기관리</span>
+                <span class="t-code">PLM</span>
+                <span class="t-full">Product Lifecycle Management</span>
+              </td>
+              <td>제품의 초기 아이디어 기획과 3D 설계(CAD)부터 시제품 시험, 양산, 유지보수, 폐기까지 전 생애주기 데이터를 통합 관리해 신제품 출시 기간과 원가를 줄이는 시스템입니다.</td>
+              <td class="col-ex">자동차·항공기 부품 설계 변경 이력 통합 관리, 글로벌 R&amp;D 협업</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">비즈니스 인텔리전스</span>
+                <span class="t-code">BI</span>
+                <span class="t-full">Business Intelligence</span>
+              </td>
+              <td>기업 내 흩어진 매출·비용·재고·고객 데이터를 시각화 대시보드와 리포트로 가공해 경영진과 실무자가 감이 아닌 데이터 근거로 신속히 의사결정하도록 돕는 기술입니다.</td>
+              <td class="col-ex">실시간 지역별 매출·마진 대시보드(Tableau, Power BI, Looker)</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">ESG·기후 테크</span>
+                <span class="t-code">ESG Tech</span>
+                <span class="t-full">Environmental, Social, and Governance Technology</span>
+              </td>
+              <td>기업의 탄소배출량(Scope 1~3) 자동 측정, 에너지 효율 최적화, 공급망 인권·윤리 실사, 공시 자동화 등 지속가능경영(ESG) 목표를 데이터와 IT로 구현하는 기술입니다.</td>
+              <td class="col-ex">공장 전력·탄소 실시간 모니터링, 글로벌 공급망 탄소국경세(CBAM) 대응</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">오픈뱅킹 · 마이데이터</span>
+                <span class="t-code">Open Banking / MyData</span>
+                <span class="t-full">Open Banking &amp; Personal Data Portability (MyData)</span>
+              </td>
+              <td>은행의 결제·계좌 조회 기능을 표준 API로 개방하고(오픈뱅킹), 개인이 자신의 금융·의료·통신 데이터를 동의하에 통합 관리·활용하도록 하는 데이터 주권 기반 산업 모델입니다.</td>
+              <td class="col-ex">하나의 앱에서 모든 은행·카드·보험 자산 통합 조회 및 금리 비교</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">레그테크(규제 준수 기술)</span>
+                <span class="t-code">RegTech</span>
+                <span class="t-full">Regulatory Technology</span>
+              </td>
+              <td>규제(Regulation)와 기술(Technology)의 결합으로, 자금세탁방지(AML)·금융 감독 보고·개인정보 법규 준수 같은 복잡한 컴플라이언스 업무를 AI와 자동화로 처리하는 분야입니다.</td>
+              <td class="col-ex">금융 의심거래 자동 탐지 보고, 글로벌 개인정보·ESG 규제 변경 자동 점검</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">인슈어테크(보험 기술)</span>
+                <span class="t-code">InsurTech</span>
+                <span class="t-full">Insurance Technology</span>
+              </td>
+              <td>보험(Insurance)과 기술(Technology)의 결합입니다. 빅데이터·AI·웨어러블 기기를 활용해 개인 맞춤형 보험료를 산정하고, 사진 촬영만으로 보험금 청구를 자동 심사합니다.</td>
+              <td class="col-ex">운전 습관 연동 자동차보험, AI 기반 병원 영수증 자동 보험금 지급</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">프롭테크(부동산 기술)</span>
+                <span class="t-code">PropTech</span>
+                <span class="t-full">Property Technology</span>
+              </td>
+              <td>부동산(Property)과 기술(Technology)의 결합으로, AI 시세 추정·3D 가상 투어·스마트 빌딩 에너지 관리·부동산 조각투자 등 부동산 거래와 운영을 디지털화하는 산업입니다.</td>
+              <td class="col-ex">실거래 빅데이터 기반 AI 아파트 시세 예측, 스마트 오피스 공간 관리</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">구독 경제 모델</span>
+                <span class="t-code">Subscription Economy</span>
+                <span class="t-full">Subscription Business Model</span>
+              </td>
+              <td>제품이나 소프트웨어를 한 번에 소유·구매하는 대신 월·연 단위 정기 요금을 내고 지속적인 업데이트와 서비스를 이용하는 비즈니스 모델입니다. 예측 가능한 반복 매출(ARR)이 핵심입니다.</td>
+              <td class="col-ex">클라우드 SaaS 구독, OTT·음원 스트리밍, 가전·자동차 정기 구독</td>
+            </tr>
+            <tr>
+              <td class="col-term">
+                <span class="t-main">플랫폼 경제</span>
+                <span class="t-code">Platform Economy</span>
+                <span class="t-full">Digital Platform Economy</span>
+              </td>
+              <td>공급자와 소비자가 디지털 공간에서 만나 거래·소통하도록 연결하고, 참여자가 늘수록 가치가 기하급수적으로 커지는 네트워크 효과를 기반으로 수익을 창출하는 산업 구조입니다.</td>
+              <td class="col-ex">오픈마켓 이커머스, 앱스토어, 모빌리티·배달 중개 플랫폼</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Confused Pairs (Full-Bleed Band, 2-col grid so total tables stay <= 3) -->
+    <section id="sec-pairs" class="sec-s full-band">
+      <h2>실무에서 자주 헷갈리는 핵심 개념 8쌍</h2>
+      <p class="sec-lead">뉴스와 회의에서 나란히 등장해 의미가 섞이기 쉬운 개념들입니다. 역할의 차이를 한 줄로 구분해 두면 문맥을 즉시 파악할 수 있습니다.</p>
+      <div class="pair-grid">
+        <div class="pair-item">
+          <p class="pair-title">IT vs. ICT</p>
+          <p class="pair-row"><strong>IT (Information Technology):</strong> 컴퓨터·소프트웨어 중심의 정보 저장과 처리 기술에 초점을 둡니다.</p>
+          <p class="pair-row"><strong>ICT (Info &amp; Comm Tech):</strong> IT에 통신·네트워크를 결합해 실시간 연결과 산업 융합 생태계를 강조합니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">DRAM vs. HBM</p>
+          <p class="pair-row"><strong>DRAM (Dynamic RAM):</strong> PC·서버의 범용 주기억장치로, 평면 배치와 범용 호환성에 강합니다.</p>
+          <p class="pair-row"><strong>HBM (High Bandwidth Memory):</strong> DRAM을 수직 적층해 데이터 통로를 극대화한 AI 가속기 전용 초고속 메모리입니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">IoT vs. 엣지 컴퓨팅</p>
+          <p class="pair-row"><strong>IoT (Internet of Things):</strong> 인터넷에 연결되어 현실 데이터를 수집·전송하는 사물과 센서 자체입니다.</p>
+          <p class="pair-row"><strong>Edge Computing:</strong> IoT 데이터를 먼 중앙 서버 대신 현장 근처에서 즉시 연산하는 처리 방식입니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">클라우드 AI vs. 온디바이스 AI</p>
+          <p class="pair-row"><strong>Cloud AI:</strong> 대형 데이터센터에서 초대형 모델을 실행해 고성능 추론과 최신 정보에 강합니다.</p>
+          <p class="pair-row"><strong>On-Device AI:</strong> 스마트폰·PC 자체 칩(NPU)에서 실행해 오프라인 동작·초저지연·프라이버시에 강합니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">LLM vs. AI 에이전트</p>
+          <p class="pair-row"><strong>LLM (Large Language Model):</strong> 텍스트와 멀티모달을 이해하고 답변·콘텐츠를 생성하는 핵심 두뇌(엔진)입니다.</p>
+          <p class="pair-row"><strong>AI Agent:</strong> LLM에 계획 수립·기억·외부 도구 실행 능력을 결합해 과업을 스스로 완수하는 주체입니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">데이터 사일로 vs. 레이크하우스</p>
+          <p class="pair-row"><strong>Data Silos (데이터 사일로):</strong> 부서·시스템별로 데이터가 고립되어 정합성과 전사 활용이 막히는 문제 현상입니다.</p>
+          <p class="pair-row"><strong>Data Lakehouse:</strong> 정형·비정형 데이터를 한곳에 통합 관리해 사일로를 해소하는 현대적 저장 구조입니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">DX vs. AX</p>
+          <p class="pair-row"><strong>DX (Digital Transformation):</strong> 종이·오프라인 업무를 디지털화하고 데이터를 축적하는 1단계 기업 전환입니다.</p>
+          <p class="pair-row"><strong>AX (AI Transformation):</strong> 축적된 데이터 위에 AI를 핵심 의사결정·자동화 엔진으로 통합하는 2단계 전환입니다.</p>
+        </div>
+        <div class="pair-item">
+          <p class="pair-title">ERP vs. CRM vs. MES</p>
+          <p class="pair-row"><strong>ERP · CRM (경영·고객):</strong> ERP는 회계·인사·재고 등 내부 자원 통합, CRM은 외부 고객·영업 관계 관리에 집중합니다.</p>
+          <p class="pair-row"><strong>MES (제조 현장 실행):</strong> ERP의 생산 계획을 받아 실제 공장 라인의 설비·품질·수율을 실시간 제어합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <blockquote class="closing-quote">
+      낯선 기술·경영 용어를 만났을 때 "반도체(1층) · 연결(2층) · 클라우드(3층) · AI/데이터(4층) · 산업/경영(5층) · 정보보안(전 구간)" 중 어느 층인지 먼저 분류하고 영문 원어를 풀어 보면 전체 맥락이 선명해집니다.
+      <span>현대 IT·반도체·보안·산업 핵심 용어사전 100선</span>
+    </blockquote>
+  </main>
+</body>
+</html>
